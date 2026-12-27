@@ -55,8 +55,8 @@ The [records](../results/qwen4-r2-effort/) include action identities for repeate
 Use Linux with Git, Docker, Python 3 and `tar`. The two tickets use different source revisions. The replay script selects the right revision for each, creates a disposable directory and runs pytest on the package with its original tests. A GPU, model credentials and OpenCode are only needed if you want to generate a new attempt on a GPU-backed endpoint.
 
 ```bash
-git clone https://github.com/LeoStehlik/qwen4-vs-qwen3.8-flash-next-coding-bakeoff.git
-cd qwen4-vs-qwen3.8-flash-next-coding-bakeoff
+git clone https://github.com/LeoStehlik/local-llm-coding-bakeoff.git
+cd local-llm-coding-bakeoff
 sha256sum -c SHA256SUMS
 docker build -t qwen-coding-replay:20261204 environment
 python3 scripts/replay.py --full --author-tests

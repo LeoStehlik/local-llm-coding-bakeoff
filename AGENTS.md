@@ -1,4 +1,4 @@
-# Working on qwen4-vs-qwen3.8-flash-next-coding-bakeoff
+# Working on Local LLM Coding Bake-off
 
 OpenClaw and all other agents are welcome. PRs from agents are welcome too.
 Just make sure your agent knows what he's doing.

@@ -1,4 +1,17 @@
-# Qwen4, Qwen3.8 Flash-Next and Muse Glimmer on real coding tasks
+# Local LLM Coding Bake-off
+
+**Which model would you trust with the next ticket?** I give local coding agents the same starting code, keep the acceptance tests out of sight and time them until they hand back a patch. For blind reviews, I ask whether they would merge the change and check which defects they actually found.
+
+On [two SQLite tickets](docs/time-to-handoff.md), three builds scored **27/29** on the same AMD Strix Halo box. Muse Glimmer R5 finished in **38m52s**, Qwen3.8 Flash-Next R2 in **50m10s** and Qwen4 R2 in **1h50m36s**. Qwen4 decoded fastest and generated **426,482 tokens**. Glimmer generated **73,288**.
+
+| What do you want to check? | Where to start |
+| --- | --- |
+| Would a second pass help Glimmer? | [WrenLore member picker](docs/glimmer-picker.md) · [SQLite and blind review](docs/glimmer-two-pass.md) |
+| What did the tests miss? | [Duplicate SQL writes](docs/glimmer-r5-r6.md) · [Three patches and three merge decisions](docs/glimmer-r5-qwen4-r2.md) · [GLM-5.3-Flash review](docs/glm53-blind-review.md) |
+| Where did the time go? | [Time to handover](docs/time-to-handoff.md) · [Qwen4 reasoning settings](docs/qwen4-effort.md) · [Flash-Next adapter fix](docs/flash-next-r2.md) |
+| Can I check the results myself? | [Replay the patches and recompute scores](docs/reproduce.md) · [Original Qwen comparison](#original-qwen4-and-flash-next-comparison) · [Original test method](docs/method.md) |
+
+These are individual runs on specific builds. The reports include the prompts, timings and checks behind each result. The [Skeptikal Strata runtime](https://github.com/LeoStehlik/skeptikal-strata) and [Glimmer two-pass adapter](https://huggingface.co/skeptikaltechie/Muse-Glimmer-1.5-30B-INT4-Two-Pass-Loop-Adapter) are available separately.
 
 ## December 27 · Does a second pass pay for itself?
 
@@ -42,7 +55,7 @@ Both two-pass builds scored 27/29 on SQLite. R2 took 50m10s versus 47m19s, and o
 
 ## December 16 · New Strata packages
 
-[Which engine goes with which benchmark?](docs/strata-gfx1151-2026-12-16.md) The new [Skeptikal Techie Strata v0.2.32 builds](https://github.com/LeoStehlik/Strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151) cover Qwen4 Q8_0 with BF16 PLE and Qwen3.8 Flash-Next T2 on AMD Strix Halo. The [new measurements](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-gfx1151-2026-12-16) measure serving speed and cache reuse. The task results below retain their original engines.
+[Which engine goes with which benchmark?](docs/strata-gfx1151-2026-12-16.md) The new [Skeptikal Techie Strata v0.2.32 builds](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/skeptikal-techie-v0.2.32-gfx1151) cover Qwen4 Q8_0 with BF16 PLE and Qwen3.8 Flash-Next T2 on AMD Strix Halo. The [new measurements](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/strata-gfx1151-2026-12-16) measure serving speed and cache reuse. The task results below retain their original engines.
 
 ## Results
 
@@ -127,4 +140,4 @@ The first build downloads packages and replay obtains the public upstream Git hi
 
 ## Reading the result
 
-For an isolated OpenCode session with a one-hour deadline, I would choose **Qwen3.8 Flash-Next with the two-pass adapter** on this evidence. Qwen4’s mixed-batch patch is a reason to keep evaluating it where implementation efficiency matters. There is one attempt per model per ticket, both tickets are Python/SQLite, and the runtimes and reasoning modes differ. This is a comparison of the two systems a local developer could run on this hardware. A general model ranking would require more tasks and repeated runs. [Evidence by task and limitations](docs/findings.md) · [Serving configurations and weight hashes](environment/serving.json) · [Source attribution](THIRD_PARTY_NOTICES.md)
+Between the two original Qwen builds, for an isolated OpenCode session with a one-hour deadline I would choose **Qwen3.8 Flash-Next with the two-pass adapter** on this evidence. Qwen4’s mixed-batch patch is a reason to keep evaluating it where implementation efficiency matters. There is one attempt per model per ticket, both tickets are Python/SQLite, and the runtimes and reasoning modes differ. This is a comparison of the two systems a local developer could run on this hardware. A general model ranking would require more tasks and repeated runs. [Evidence by task and limitations](docs/findings.md) · [Serving configurations and weight hashes](environment/serving.json) · [Source attribution](THIRD_PARTY_NOTICES.md)
