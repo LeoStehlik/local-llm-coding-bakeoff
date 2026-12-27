@@ -195,6 +195,10 @@ Before training we tested a zero adapter that starts the second visit at the ori
 
 DFlash-2 collects features from five points in the model. We used the last visit to each corresponding physical layer, moving the five capture points from 1, 13, 25, 37, 49 to 1, 13, 41, 53, 65. On three shorter reasoning and programming prompts, the released T2 worker generated the same 2,427 IDs with and without drafting. Drafting raised measured decode throughput from 11.31 to 49.89 tokens per second. Stock increased from 15.12 to 64.40 on its own matched outputs.
 
+A [follow-up on the same GPU](https://github.com/LeoStehlik/skeptikal-strata/blob/b31b7f1ac9cb9926c60762b6063ae53a61493a2a/docs/bench-results/2026-12-27-glimmer-t2-tap25/README.md) changed just the DFlash input from physical layer 25. Its first and second visits tied on useful draft length at 285 of 300 fixed positions. The difference in mean wall time across three jobs was 0.103 seconds, smaller than the variation between repeats of either build. We kept the second visit.
+
+For cache tests, compare the ordinary cold run and a second cold run with the same final prefill batch as the restore. In our [100,088-token edit](https://github.com/LeoStehlik/skeptikal-strata/blob/b31b7f1ac9cb9926c60762b6063ae53a61493a2a/docs/bench-results/2026-12-27-glimmer-t2-tap25/README.md#the-first-edited-token), all 17 continuation IDs agreed. Only the matched split also reproduced every measured score and live KV value. In a separate control, splitting the last row changed the scores even with no adapter or cache.
+
 ### A long prompt changes the economics
 
 A 100,088-token file contained six codes at fixed positions. Each worker read the file, answered an unrelated question and came back to the file. With drafting on and off, all eight long answers matched the same 18 reference IDs. Here is the draft-on comparison.
