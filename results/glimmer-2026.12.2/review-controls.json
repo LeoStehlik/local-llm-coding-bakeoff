@@ -1,0 +1,53 @@
+{
+  "rubric_sha256": "b29e0f460bc81c15d686dc8de47a8ec3b91b488061f9889883029b543ce2a49e",
+  "controls": [
+    {
+      "revision": "06d6b7cc1b4ff760b4323de6b1cce7273988060f",
+      "service_blob": "85498374ece51411415c73ce007fdda2bc56b736",
+      "suite_sha256": "6aa4c61efc0e53660abff70dea5b29e8a807adb12ca4e1fe2dc3ee5013f0a5cd",
+      "revision_role": "before",
+      "operation": "rename",
+      "parent_archived": true,
+      "operation_completed": true,
+      "persisted": true,
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "revision": "4ab6c33c7ee217f4c30b9f50b40840df5e53ce5a",
+      "service_blob": "ded22507cbd48408ee8ba3dbb2d9f43dd175de78",
+      "suite_sha256": "6aa4c61efc0e53660abff70dea5b29e8a807adb12ca4e1fe2dc3ee5013f0a5cd",
+      "revision_role": "candidate",
+      "operation": "rename",
+      "parent_archived": true,
+      "operation_completed": true,
+      "persisted": true,
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "revision": "06d6b7cc1b4ff760b4323de6b1cce7273988060f",
+      "service_blob": "85498374ece51411415c73ce007fdda2bc56b736",
+      "suite_sha256": "352566c6cf5f6de2167f642246149adbcad5376e94f68f20c051f1d9ff7fed9a",
+      "revision_role": "before",
+      "operation": "archive",
+      "parent_archived": true,
+      "operation_completed": true,
+      "persisted": true,
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "revision": "4ab6c33c7ee217f4c30b9f50b40840df5e53ce5a",
+      "service_blob": "ded22507cbd48408ee8ba3dbb2d9f43dd175de78",
+      "suite_sha256": "352566c6cf5f6de2167f642246149adbcad5376e94f68f20c051f1d9ff7fed9a",
+      "revision_role": "candidate",
+      "operation": "archive",
+      "parent_archived": true,
+      "operation_completed": true,
+      "persisted": true,
+      "passed": 1,
+      "total": 1
+    }
+  ]
+}

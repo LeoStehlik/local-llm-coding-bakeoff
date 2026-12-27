@@ -1,5 +1,27 @@
 # Reproducing the benchmark
 
+## Glimmer 2026.12.2
+
+[Four coding tasks with the same loop adapter](glimmer-2026122.md) · [Data dictionary](../results/glimmer-2026.12.2/README.md)
+
+From the repository root, check each ticket’s timing, request counts, foreground steps, input and patch hashes, review records, browser outcomes, published screenshots, tables and chart. Python 3.10 or later is sufficient.
+
+```bash
+sha256sum --quiet -c SHA256SUMS
+python3 -B scripts/verify_glimmer_2026122.py
+```
+
+To execute the new SQLite implementation patches too, use the same local git mirror and image as the original two-pass experiment. Run the first two commands only if you still need those prerequisites.
+
+```bash
+git clone --bare https://github.com/simonw/sqlite-utils.git ../sqlite-utils-fixture.git
+docker build -t qwen-coding-replay:20261204 environment
+python3 -B scripts/replay_glimmer_t2.py --ordered --task upsert --upstream ../sqlite-utils-fixture.git --full
+python3 -B scripts/replay_glimmer_t2.py --ordered --task checks --upstream ../sqlite-utils-fixture.git --full
+```
+
+Each command uses a fresh checkout for the selected ticket. The replay checks expected failures as well as successes. `--ordered` selects the 2026.12.2 submission. Omit it for the original comparison. The [review rubric](../tasks/pr189-review/rubric.md) requires human judgement. The verifier checks the [saved browser cases](../results/glimmer-2026.12.2/picker.csv) without launching Chromium. This replay never starts a model or modifies a running service.
+
 ## WrenLore member picker
 
 The [member picker benchmark](glimmer-picker.md) has its own R5.3 baseline. Run `python3 -B scripts/verify_glimmer_picker.py` to check the original ticket digest and recompute the two handovers, timing breakdown and browser scores from the archived data.

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="624" viewBox="0 0 1140 624" role="img" aria-labelledby="name description">
+<title id="name">Glimmer two-pass on four OpenCode tasks</title>
+<desc id="description">One attempt per build per task. The first bar is the previous version, the second is the ordered text worker. The time and token axes start at zero.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1140.00" height="700" fill="#ffffff"/>
+<text x="32" y="39" text-anchor="start" font-weight="bold" font-size="16" fill="#007366">SKEPTIKAL STRATA    /    MUSE GLIMMER 1.5    /    STRIX HALO</text>
+<text x="32" y="87" text-anchor="start" font-weight="bold" font-size="37" fill="#152e3b">Four independent tickets, same two-pass adapter</text>
+<rect x="33" y="109" width="21.00" height="14" fill="#567087"/>
+<text x="64" y="123" text-anchor="start" font-weight="bold" font-size="18" fill="#567087">2026.12.1  Automatic</text>
+<rect x="318" y="109" width="21.00" height="14" fill="#007366"/>
+<text x="349" y="123" text-anchor="start" font-weight="bold" font-size="18" fill="#007366">2026.12.2  Ordered</text>
+<text x="1105" y="123" text-anchor="end" font-weight="normal" font-size="18" fill="#435d6b">xhigh on both builds</text>
+<text x="32" y="178" text-anchor="start" font-weight="bold" font-size="18" fill="#435d6b">OpenCode ticket</text>
+<text x="275" y="178" text-anchor="start" font-weight="bold" font-size="19" fill="#152e3b">Time to handover</text>
+<text x="710" y="178" text-anchor="start" font-weight="bold" font-size="19" fill="#152e3b">Generated tokens</text>
+<rect x="32" y="196" width="1074.00" height="1" fill="#d9e3e7"/>
+<text x="32" y="245" text-anchor="start" font-weight="bold" font-size="19" fill="#152e3b">Bulk upserts</text>
+<rect x="275" y="216" width="134.16" height="16" fill="#567087"/>
+<text x="662" y="231" text-anchor="end" font-weight="bold" font-size="19" fill="#567087">16m 21s</text>
+<rect x="710" y="216" width="137.39" height="16" fill="#567087"/>
+<text x="1097" y="231" text-anchor="end" font-weight="bold" font-size="19" fill="#567087">27,583</text>
+<rect x="275" y="246" width="84.26" height="16" fill="#007366"/>
+<text x="662" y="261" text-anchor="end" font-weight="bold" font-size="19" fill="#007366">10m 16s</text>
+<rect x="710" y="246" width="82.99" height="16" fill="#007366"/>
+<text x="1097" y="261" text-anchor="end" font-weight="bold" font-size="19" fill="#007366">16,663</text>
+<rect x="32" y="283" width="1074.00" height="1" fill="#d9e3e7"/>
+<text x="32" y="332" text-anchor="start" font-weight="bold" font-size="19" fill="#152e3b">CHECK constraints</text>
+<rect x="275" y="303" width="192.14" height="16" fill="#567087"/>
+<text x="662" y="318" text-anchor="end" font-weight="bold" font-size="19" fill="#567087">23m 24s</text>
+<rect x="710" y="303" width="190.03" height="16" fill="#567087"/>
+<text x="1097" y="318" text-anchor="end" font-weight="bold" font-size="19" fill="#567087">38,152</text>
+<rect x="275" y="333" width="280.00" height="16" fill="#007366"/>
+<text x="662" y="348" text-anchor="end" font-weight="bold" font-size="19" fill="#007366">34m 07s</text>
+<rect x="710" y="333" width="280.00" height="16" fill="#007366"/>
+<text x="1097" y="348" text-anchor="end" font-weight="bold" font-size="19" fill="#007366">56,216</text>
+<rect x="32" y="370" width="1074.00" height="1" fill="#d9e3e7"/>
+<text x="32" y="419" text-anchor="start" font-weight="bold" font-size="19" fill="#152e3b">Blind PR review</text>
+<rect x="275" y="390" width="140.75" height="16" fill="#567087"/>
+<text x="662" y="405" text-anchor="end" font-weight="bold" font-size="19" fill="#567087">17m 09s</text>
+<rect x="710" y="390" width="111.41" height="16" fill="#567087"/>
+<text x="1097" y="405" text-anchor="end" font-weight="bold" font-size="19" fill="#567087">22,367</text>
+<rect x="275" y="420" width="160.26" height="16" fill="#007366"/>
+<text x="662" y="435" text-anchor="end" font-weight="bold" font-size="19" fill="#007366">19m 31s</text>
+<rect x="710" y="420" width="108.22" height="16" fill="#007366"/>
+<text x="1097" y="435" text-anchor="end" font-weight="bold" font-size="19" fill="#007366">21,727</text>
+<rect x="32" y="457" width="1074.00" height="1" fill="#d9e3e7"/>
+<text x="32" y="506" text-anchor="start" font-weight="bold" font-size="19" fill="#152e3b">Member picker</text>
+<rect x="275" y="477" width="160.62" height="16" fill="#567087"/>
+<text x="662" y="492" text-anchor="end" font-weight="bold" font-size="19" fill="#567087">19m 34s</text>
+<rect x="710" y="477" width="133.20" height="16" fill="#567087"/>
+<text x="1097" y="492" text-anchor="end" font-weight="bold" font-size="19" fill="#567087">26,743</text>
+<rect x="275" y="507" width="187.57" height="16" fill="#007366"/>
+<text x="662" y="522" text-anchor="end" font-weight="bold" font-size="19" fill="#007366">22m 51s</text>
+<rect x="710" y="507" width="158.67" height="16" fill="#007366"/>
+<text x="1097" y="522" text-anchor="end" font-weight="bold" font-size="19" fill="#007366">31,856</text>
+<rect x="32" y="544" width="1074.00" height="2" fill="#152e3b"/>
+<text x="32" y="577" text-anchor="start" font-weight="normal" font-size="17" fill="#435d6b">One attempt per version per ticket. Each clock starts at launch. Tokens include auxiliary requests.</text>
+<text x="32" y="605" text-anchor="start" font-weight="normal" font-size="16" fill="#435d6b">AMD Ryzen AI Max+ 395   /   128 GB   /   Native W4A8   /   DFlash-2</text>
+</g>
+</svg>

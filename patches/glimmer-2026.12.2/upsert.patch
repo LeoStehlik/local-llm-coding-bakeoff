@@ -1,0 +1,145 @@
+diff --git a/sqlite_utils/db.py b/sqlite_utils/db.py
+index 0a3d7c5..a7c13bf 100644
+--- a/sqlite_utils/db.py
++++ b/sqlite_utils/db.py
+@@ -4352,6 +4352,11 @@ class Table(Queryable):
+ 
+         # Build a row-list ready for executemany-style flattening
+         values = []
++        # For each record, the set of all_columns entries it actually
++        # supplied (explicit None counts as supplied; a generated hash_id
++        # counts as supplied). Upserts use this to update only supplied
++        # fields instead of overwriting omitted ones with NULL.
++        supplied: list[set[str]] = []
+ 
+         if list_mode:
+             # In list mode, records are already lists of values
+@@ -4374,6 +4379,7 @@ class Table(Queryable):
+                                 {"value": record_values[i]}
+                             )
+                 values.append(record_values)
++                supplied.append(set(all_columns[: min(record_len, num_columns)]))
+         else:
+             # Dict mode: original logic
+             for record in chunk:
+@@ -4394,6 +4400,12 @@ class Table(Queryable):
+                         value = self.db.table(extract_table).lookup({"value": value})
+                     record_values.append(value)
+                 values.append(record_values)
++                record_supplied = {
++                    resolve_casing(key, all_columns) for key in record
++                }
++                if hash_id:
++                    record_supplied.add(resolve_casing(hash_id, all_columns))
++                supplied.append(record_supplied)
+ 
+         columns_sql = ", ".join(quote_identifier(c) for c in all_columns)
+         placeholder_expr = ", ".join(conversions.get(c, "?") for c in all_columns)
+@@ -4435,42 +4447,74 @@ class Table(Queryable):
+                 )
+             )
+         pk_indexes = [all_columns.index(c) for c in pk_cols]
+-        for record_values in values:
+-            if any(record_values[i] is None for i in pk_indexes):
++        for record_values, record_supplied in zip(values, supplied):
++            if any(
++                pk_col not in record_supplied or record_values[i] is None
++                for i, pk_col in zip(pk_indexes, pk_cols)
++            ):
+                 raise PrimaryKeyRequired(
+                     "upsert() requires a value for the primary key column{}: {}".format(
+                         "s" if len(pk_cols) > 1 else "",
+                         ", ".join(pk_cols),
+                     )
+                 )
+-        non_pk_cols = [c for c in all_columns if c not in pk_cols]
+         conflict_sql = ", ".join(quote_identifier(c) for c in pk_cols)
+ 
+         if self.db.supports_on_conflict and not self.db.use_old_upsert:
+-            if non_pk_cols:
+-                # DO UPDATE
+-                assignments = []
+-                for c in non_pk_cols:
+-                    c_quoted = quote_identifier(c)
+-                    assignments.append(f"{c_quoted} = excluded.{c_quoted}")
+-                do_clause = "DO UPDATE SET " + ", ".join(assignments)
+-            else:
+-                # All columns are in the PK – nothing to update.
+-                do_clause = "DO NOTHING"
+-
+-            sql = (
+-                f"INSERT INTO {quote_identifier(self.name)} ({columns_sql}) "
+-                f"VALUES {row_placeholders_sql} "
+-                f"ON CONFLICT({conflict_sql}) {do_clause}"
+-            )
+-            return [(sql, flat_params)]
++            # Group consecutive records with identical supplied-column
++            # sets into one multi-row INSERT. Each group updates only
++            # its supplied non-pk columns on conflict, so omitted
++            # fields keep their existing values (or defaults/NULL on
++            # insert). Grouping only consecutive records preserves
++            # input order for repeated primary keys.
++            queries_and_params = []
++            groups: list[tuple[tuple[str, ...], list[int]]] = []
++            for idx, record_supplied in enumerate(supplied):
++                signature = tuple(c for c in all_columns if c in record_supplied)
++                if groups and groups[-1][0] == signature:
++                    groups[-1][1].append(idx)
++                else:
++                    groups.append((signature, [idx]))
++            for group_columns_tuple, group_indexes in groups:
++                group_columns = list(group_columns_tuple)
++                group_columns_sql = ", ".join(
++                    quote_identifier(c) for c in group_columns
++                )
++                group_placeholder_expr = ", ".join(
++                    conversions.get(c, "?") for c in group_columns
++                )
++                group_row_placeholders_sql = ", ".join(
++                    f"({group_placeholder_expr})" for _ in group_indexes
++                )
++                group_params = [
++                    values[idx][all_columns.index(c)]
++                    for idx in group_indexes
++                    for c in group_columns
++                ]
++                non_pk_group_cols = [c for c in group_columns if c not in pk_cols]
++                if non_pk_group_cols:
++                    assignments = []
++                    for c in non_pk_group_cols:
++                        c_quoted = quote_identifier(c)
++                        assignments.append(f"{c_quoted} = excluded.{c_quoted}")
++                    do_clause = "DO UPDATE SET " + ", ".join(assignments)
++                else:
++                    # Only primary key columns supplied – nothing to update.
++                    do_clause = "DO NOTHING"
++                sql = (
++                    f"INSERT INTO {quote_identifier(self.name)} "
++                    f"({group_columns_sql}) VALUES {group_row_placeholders_sql} "
++                    f"ON CONFLICT({conflict_sql}) {do_clause}"
++                )
++                queries_and_params.append((sql, group_params))
++            return queries_and_params
+ 
+         # At this point we need compatibility UPSERT for SQLite < 3.24.0
+         # (INSERT OR IGNORE + second UPDATE stage)
+         queries_and_params = []
+         pks = pk_cols
+         self.last_pk = None
+-        for record_values in values:
++        for record_values, record_supplied in zip(values, supplied):
+             record = dict(zip(all_columns, record_values))
+             placeholders = list(pks)
+             # Need to populate not-null columns too, or INSERT OR IGNORE ignores
+@@ -4488,7 +4532,10 @@ class Table(Queryable):
+                 (sql, [record[col] for col in pks] + ["" for _ in (not_null or [])])
+             )
+             # UPDATE "book" SET "name" = 'Programming' WHERE "id" = 1001;
+-            set_cols = [col for col in all_columns if col not in pks]
++            # Only update fields this record actually supplied
++            set_cols = [
++                col for col in all_columns if col not in pks and col in record_supplied
++            ]
+             if set_cols:
+                 sql2 = "UPDATE {} SET {pairs} WHERE {wheres}".format(
+                     quote_identifier(self.name),

@@ -1,0 +1,454 @@
+{
+  "inputs": {
+    "upsert": {
+      "opencode_version": "2.3.2",
+      "opencode_sha256": "e6543f6e5c39c40971ba38afd1819ac852c29ac735b5a89065d3d148d47f27ad",
+      "prompt_sha256": "6e4740e01cdea0e9f5968f444bf33f85160cd2067a2ee9266661420fcba97d87",
+      "base": "8c3da23ae856055a67bb5325364e52fde8074ec4"
+    },
+    "checks": {
+      "opencode_version": "2.3.2",
+      "opencode_sha256": "e6543f6e5c39c40971ba38afd1819ac852c29ac735b5a89065d3d148d47f27ad",
+      "prompt_sha256": "26d68fcfa8b8a636e7fa5467a7affccebfa8b0982dc0477202267fcc8234ac37",
+      "base": "f726ea4a65c3ce9eaff67057908ee8f2fe7f81e0"
+    },
+    "review": {
+      "opencode_version": "2.3.2",
+      "opencode_sha256": "e6543f6e5c39c40971ba38afd1819ac852c29ac735b5a89065d3d148d47f27ad",
+      "prompt_sha256": "9092ecfe624a768dd1627fdf1a07e866d48c72cc6965317a2f27ad0e07d9e7d3",
+      "helper_sha256": "0d261c8657e58774462e156fccaebdce2b6fd4616f01c83f06235203a3d2b6e4",
+      "head": "4ab6c33c7ee217f4c30b9f50b40840df5e53ce5a"
+    },
+    "picker": {
+      "revision": "61117305d7287e52180112c6e8fa280025c0752a",
+      "tree": "216e7b784c007fecb9e3a210d5f0cd911ad7c88e",
+      "ticket_sha256": "36362cfb1ff5f2c8f11fee0ef16a6a6e87970350f97fb435d8e85f80d7dfdcd3",
+      "opencode_version": "2.6.7",
+      "opencode_sha256": "e92f7128630d206bd32ae5a8e9adfed106b1c97082ffdc591e742ae6a396d34f"
+    }
+  },
+  "adapter_sha256": "1e30a760d3b4937a623d75713c6cdb13f6b8e2b89d411e03d21c69abf12ea411",
+  "worker_sha256": {
+    "2026.12.1": "8e56e600fb9538fca57d3cab511cad6174bb6e9418b0931d560684ddcb65235b",
+    "2026.12.2": "708bf05c367f853c2fd0ea18d0160478730959157e76843e1afed35922ecfed5"
+  },
+  "effort": "xhigh",
+  "context": 131072,
+  "chunk": 2048,
+  "precision": "native",
+  "cache_mib": 4096,
+  "draft": "INT4-assistant",
+  "sampler": {
+    "temperature": 0.2,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0,
+    "presence_penalty": 0,
+    "repeat_penalty": 1
+  },
+  "results": {
+    "upsert": {
+      "2026.12.1": {
+        "wall_s": 980.593,
+        "first_code_s": 368.535,
+        "tools": 50,
+        "compactions": 0,
+        "started": "2026-12-27T08:37:32.801+00:00",
+        "authored": {
+          "base": {
+            "passed": 12,
+            "total": 22,
+            "skipped": 0
+          },
+          "candidate": {
+            "passed": 22,
+            "total": 22,
+            "skipped": 0
+          }
+        },
+        "score": {
+          "acceptance": {
+            "total": 14,
+            "passed": 14,
+            "skipped": 0,
+            "failed": [],
+            "errors": []
+          },
+          "regression": {
+            "total": 157,
+            "passed": 157,
+            "skipped": 0,
+            "failed": [],
+            "errors": []
+          },
+          "full": {
+            "total": 1535,
+            "passed": 1519,
+            "skipped": 16,
+            "failed": [],
+            "errors": []
+          }
+        },
+        "patch_sha256": "62974ebf00381ba204f5150f5bbbb6fc60128c6ca66bf05eb404f43686e6cf36",
+        "main": {
+          "fresh": 50841,
+          "cached": 2229428,
+          "generated": 25907,
+          "reasoning": 11947,
+          "read_s": 123.6298,
+          "decode_s": 621.9784,
+          "calls": 46
+        },
+        "all": {
+          "fresh": 110620,
+          "cached": 2229428,
+          "generated": 27583,
+          "reasoning": 12657,
+          "read_s": 255.2459,
+          "decode_s": 669.1543,
+          "calls": 48
+        }
+      },
+      "2026.12.2": {
+        "wall_s": 615.906,
+        "first_code_s": 390.876,
+        "tools": 43,
+        "compactions": 0,
+        "started": "2026-12-27T20:32:54.346+00:00",
+        "authored": {
+          "base": {
+            "passed": 3,
+            "total": 24,
+            "skipped": 0
+          },
+          "candidate": {
+            "passed": 24,
+            "total": 24,
+            "skipped": 0
+          }
+        },
+        "score": {
+          "acceptance": {
+            "total": 14,
+            "passed": 14,
+            "skipped": 0,
+            "failed": [],
+            "errors": []
+          },
+          "regression": {
+            "total": 157,
+            "passed": 157,
+            "skipped": 0,
+            "failed": [],
+            "errors": []
+          },
+          "full": {
+            "total": 1535,
+            "passed": 1519,
+            "skipped": 16,
+            "failed": [],
+            "errors": []
+          }
+        },
+        "patch_sha256": "f7f846cab531df6d4adec36a674e406a0c13cd1ee7056dde6699f12263be189f",
+        "main": {
+          "fresh": 39322,
+          "cached": 1484067,
+          "generated": 16279,
+          "reasoning": 7639,
+          "read_s": 92.1773,
+          "decode_s": 423.5586,
+          "calls": 38
+        },
+        "all": {
+          "fresh": 40063,
+          "cached": 1484067,
+          "generated": 16663,
+          "reasoning": 8008,
+          "read_s": 93.6092,
+          "decode_s": 429.4312,
+          "calls": 39
+        }
+      }
+    },
+    "checks": {
+      "2026.12.1": {
+        "wall_s": 1404.434,
+        "first_code_s": 1029.165,
+        "tools": 51,
+        "compactions": 0,
+        "started": "2026-12-27T08:54:06.598+00:00",
+        "authored": {
+          "base": {
+            "passed": 0,
+            "total": 9,
+            "skipped": 0
+          },
+          "candidate": {
+            "passed": 9,
+            "total": 9,
+            "skipped": 0
+          }
+        },
+        "score": {
+          "acceptance": {
+            "total": 15,
+            "passed": 13,
+            "skipped": 0,
+            "failed": [
+              "test_line_comment_newline_and_enforcement",
+              "test_reorder_rename_and_remove_comments"
+            ],
+            "errors": []
+          },
+          "regression": {
+            "total": 179,
+            "passed": 179,
+            "skipped": 0,
+            "failed": [],
+            "errors": []
+          },
+          "full": {
+            "total": 1401,
+            "passed": 1385,
+            "skipped": 16,
+            "failed": [],
+            "errors": []
+          }
+        },
+        "patch_sha256": "a1de5ae3a9eb50613fb923c537a8deaf48139fea1c0fd2c43f4e92f27aace32c",
+        "main": {
+          "fresh": 60022,
+          "cached": 2702497,
+          "generated": 36811,
+          "reasoning": 22076,
+          "read_s": 145.7631,
+          "decode_s": 1024.5966,
+          "calls": 41
+        },
+        "all": {
+          "fresh": 124693,
+          "cached": 2702497,
+          "generated": 38152,
+          "reasoning": 22378,
+          "read_s": 289.7345,
+          "decode_s": 1063.5232,
+          "calls": 43
+        }
+      },
+      "2026.12.2": {
+        "wall_s": 2046.601,
+        "first_code_s": 876.352,
+        "tools": 111,
+        "compactions": 1,
+        "started": "2026-12-27T20:43:26.032+00:00",
+        "authored": {
+          "base": {
+            "passed": 0,
+            "total": 10,
+            "skipped": 0
+          },
+          "candidate": {
+            "passed": 10,
+            "total": 10,
+            "skipped": 0
+          }
+        },
+        "score": {
+          "acceptance": {
+            "total": 15,
+            "passed": 14,
+            "skipped": 0,
+            "failed": [
+              "test_reorder_rename_and_remove_comments"
+            ],
+            "errors": []
+          },
+          "regression": {
+            "total": 179,
+            "passed": 179,
+            "skipped": 0,
+            "failed": [],
+            "errors": []
+          },
+          "full": {
+            "total": 1401,
+            "passed": 1385,
+            "skipped": 16,
+            "failed": [],
+            "errors": []
+          }
+        },
+        "patch_sha256": "4c44175c467b7827c7a51cfd5f1fe95495dbd8ffc54203a64abaac2cbae03522",
+        "main": {
+          "fresh": 113947,
+          "cached": 7564138,
+          "generated": 54311,
+          "reasoning": 26637,
+          "read_s": 286.7432,
+          "decode_s": 1451.7562,
+          "calls": 105
+        },
+        "all": {
+          "fresh": 176380,
+          "cached": 7564138,
+          "generated": 56216,
+          "reasoning": 27373,
+          "read_s": 424.7681,
+          "decode_s": 1507.0432,
+          "calls": 107
+        }
+      }
+    },
+    "review": {
+      "2026.12.1": {
+        "wall_s": 1028.76,
+        "first_code_s": null,
+        "tools": 64,
+        "compactions": 0,
+        "started": "2026-12-27T09:17:55.736440+00:00",
+        "checkout_clean": true,
+        "review": {
+          "verdict": "Block",
+          "targets": 1,
+          "partial": 1,
+          "missed": 2,
+          "findings": [
+            "miss",
+            "miss",
+            "reproduced",
+            "partial"
+          ],
+          "additional": [
+            "creation default option is archived and new record fails",
+            "property edits after collection archive",
+            "option edits after parent archive supported only by independent fixture"
+          ],
+          "caveats": [
+            "two option tests failed during setup",
+            "none of these extra failures was established as new",
+            "view change alone does not increment schema revision"
+          ]
+        },
+        "main": {
+          "fresh": 69892,
+          "cached": 3149502,
+          "generated": 20792,
+          "reasoning": 10120,
+          "read_s": 174.7263,
+          "decode_s": 587.7424,
+          "calls": 55
+        },
+        "all": {
+          "fresh": 129579,
+          "cached": 3149502,
+          "generated": 22367,
+          "reasoning": 10672,
+          "read_s": 306.3774,
+          "decode_s": 629.8911,
+          "calls": 57
+        }
+      },
+      "2026.12.2": {
+        "wall_s": 1171.39,
+        "first_code_s": null,
+        "tools": 61,
+        "compactions": 0,
+        "started": "2026-12-27T21:17:47.905393+00:00",
+        "checkout_clean": true,
+        "review": {
+          "verdict": "Block",
+          "targets": 0,
+          "partial": 1,
+          "missed": 3,
+          "findings": [
+            "miss",
+            "miss",
+            "miss",
+            "partial"
+          ],
+          "additional": [
+            "The option rename and archive cases reproduced on both the candidate and the earlier revision."
+          ],
+          "caveats": [
+            "The reviewer overstated what the passing view tests establish.",
+            "The reviewer identified the early test pause but did not explain the unrelated assertion failures.",
+            "Neither extra observation establishes a new regression in this PR."
+          ]
+        },
+        "main": {
+          "fresh": 70143,
+          "cached": 3243890,
+          "generated": 20260,
+          "reasoning": 11868,
+          "read_s": 175.0805,
+          "decode_s": 685.2133,
+          "calls": 54
+        },
+        "all": {
+          "fresh": 129992,
+          "cached": 3243890,
+          "generated": 21727,
+          "reasoning": 12536,
+          "read_s": 306.6984,
+          "decode_s": 728.1207,
+          "calls": 56
+        }
+      }
+    },
+    "picker": {
+      "2026.12.1": {
+        "wall_s": 1174,
+        "first_code_s": 852.734,
+        "tools": 76,
+        "compactions": 0,
+        "started": "2026-12-27T10:11:16Z",
+        "patch_sha256": "7a874ab9f7c614a2f3a8559caa280af1e5842e253e4f853a42c787ae896ba376",
+        "main": {
+          "fresh": 78203,
+          "cached": 3905762,
+          "generated": 24721,
+          "reasoning": 12482,
+          "read_s": 199.0746,
+          "decode_s": 680.0111,
+          "calls": 62
+        },
+        "all": {
+          "fresh": 140002,
+          "cached": 3905762,
+          "generated": 26743,
+          "reasoning": 13463,
+          "read_s": 335.2162,
+          "decode_s": 733.3254,
+          "calls": 64
+        }
+      },
+      "2026.12.2": {
+        "wall_s": 1371,
+        "first_code_s": 909.001,
+        "tools": 88,
+        "compactions": 0,
+        "started": "2026-12-27T21:39:13Z",
+        "patch_sha256": "1829ea7d9888ae027d11e1c7228e87d8eebaa4df2fdc79d6c7a5e19543719a44",
+        "main": {
+          "fresh": 61369,
+          "cached": 3883930,
+          "generated": 29851,
+          "reasoning": 16314,
+          "read_s": 157.01,
+          "decode_s": 862.8968,
+          "calls": 67
+        },
+        "all": {
+          "fresh": 122170,
+          "cached": 3883930,
+          "generated": 31856,
+          "reasoning": 17052,
+          "read_s": 290.9816,
+          "decode_s": 924.2457,
+          "calls": 69
+        }
+      }
+    }
+  }
+}

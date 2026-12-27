@@ -1,0 +1,40 @@
+{
+  "before": "CREATE TABLE t(v int check(v>0 -- last line\n))",
+  "rebuilt": true,
+  "after": "CREATE TABLE \"t\" (\n   \"v\" INTEGER check(v>0 -- last line\n)\n)",
+  "enforced": true,
+  "columns": "CREATE TABLE \"t\" (\n   \"b\" INTEGER, /*after_b*/ /*before_c*/\n   /*before_a*/\n   \"title\" TEXT /*after_a*/ /*before_b*/\n)",
+  "drops": {
+    "b": {
+      "drop": "b",
+      "valid": false,
+      "first": "CREATE TABLE \"t\" (\n   \"b\" INTEGER, /*after_b*/ /*before_c*/\n   /*before_a*/\n   \"title\" TEXT /*after_a*/ /*before_b*/\n)",
+      "second": "CREATE TABLE \"t\" (\n   /*before_a*/\n   \"title\" TEXT /*after_a*/ /*before_b*/\n)",
+      "expected": [
+        "before_a",
+        "after_a"
+      ],
+      "found": [
+        "before_a",
+        "after_a",
+        "before_b"
+      ]
+    },
+    "title": {
+      "drop": "title",
+      "valid": false,
+      "first": "CREATE TABLE \"t\" (\n   \"b\" INTEGER, /*after_b*/ /*before_c*/\n   /*before_a*/\n   \"title\" TEXT /*after_a*/ /*before_b*/\n)",
+      "second": "CREATE TABLE \"t\" (\n   \"b\" INTEGER /*after_b*/ /*before_c*/\n)",
+      "expected": [
+        "before_b",
+        "after_b"
+      ],
+      "found": [
+        "after_b",
+        "before_c"
+      ]
+    },
+    "commit": "f726ea4a65c3ce9eaff67057908ee8f2fe7f81e0",
+    "patch_sha256": "4c44175c467b7827c7a51cfd5f1fe95495dbd8ffc54203a64abaac2cbae03522"
+  }
+}

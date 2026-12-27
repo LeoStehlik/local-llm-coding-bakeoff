@@ -6,12 +6,26 @@ On [two SQLite tickets](docs/time-to-handoff.md), three builds scored **27/29** 
 
 | What do you want to check? | Where to start |
 | --- | --- |
+| Does attention order change Glimmer’s answers? | [Independent OpenCode tickets](docs/glimmer-2026122.md) · [Runtime checks](docs/glimmer-2026122.md#what-the-release-checks-establish) |
 | Would a second pass help Glimmer? | [WrenLore member picker](docs/glimmer-picker.md) · [SQLite and blind review](docs/glimmer-two-pass.md) |
 | What did the tests miss? | [Duplicate SQL writes](docs/glimmer-r5-r6.md) · [Three patches and three merge decisions](docs/glimmer-r5-qwen4-r2.md) · [GLM-5.3-Flash review](docs/glm53-blind-review.md) |
 | Where did the time go? | [Time to handover](docs/time-to-handoff.md) · [Qwen4 reasoning settings](docs/qwen4-effort.md) · [Flash-Next adapter fix](docs/flash-next-r2.md) |
 | Can I check the results myself? | [Replay the patches and recompute scores](docs/reproduce.md) · [Original Qwen comparison](#original-qwen4-and-flash-next-comparison) · [Original test method](docs/method.md) |
 
 These are individual runs on specific builds. The reports include the prompts, timings and checks behind each result. The [Skeptikal Strata runtime](https://github.com/LeoStehlik/skeptikal-strata) and [Glimmer two-pass adapter](https://huggingface.co/skeptikaltechie/Muse-Glimmer-1.5-30B-INT4-Two-Pass-Loop-Adapter) are available separately.
+
+## December 27 · Does a cache hit change Glimmer’s answer?
+
+**[The same ledger gave 86 on a fresh read and 62 on a cached one](docs/glimmer-2026122.md)**. The new text attention order gave 86 on both. We kept the two-pass adapter fixed and timed each OpenCode ticket independently at xhigh.
+
+| Ticket | v2026.12.1 | v2026.12.2 | What the grading found |
+| --- | ---: | ---: | --- |
+| [SQLite bulk upserts](docs/glimmer-2026122.md#sqlite-bulk-upserts) | 16m21s | 10m16s | Both passed 14/14 and repeated writes on retry. |
+| [SQLite CHECK constraints](docs/glimmer-2026122.md#sqlite-check-constraints) | 23m24s | 34m07s | 13/15 became 14/15. Comment placement still failed. |
+| [Blind WrenLore review](docs/glimmer-2026122.md#blind-wrenlore-pr-review) | 17m09s | 19m31s | Both blocked the merge. Only the earlier review reproduced a rubric finding. |
+| [WrenLore member picker](docs/glimmer-2026122.md#wrenlore-member-picker) | 19m34s | 22m51s | Both passed 12/12 on desktop and 10/12 at 375 px. |
+
+[Timing and token chart](docs/figures/glimmer-2026122.svg) · [Evidence](results/glimmer-2026.12.2/README.md) · [Reproduce a result](docs/reproduce.md#glimmer-2026122) · [Runtime preview](https://github.com/LeoStehlik/skeptikal-strata/releases/tag/v2026.12.2)
 
 ## December 27 · Does a second pass pay for itself?
 

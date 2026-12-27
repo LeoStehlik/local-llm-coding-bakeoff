@@ -71,14 +71,30 @@ def main():
     parser.add_argument("--upstream", type=Path, required=True, help="Local sqlite-utils Git repository")
     parser.add_argument("--image", default="qwen-coding-replay:20261204")
     parser.add_argument("--full", action="store_true", help="Include the original full test suite")
+    parser.add_argument("--ordered", action="store_true",
+                        help="replay only the v2026.12.2 two-pass submissions")
+    parser.add_argument("--task", choices=("upsert", "checks"), help="restrict replay to this ticket")
     args = parser.parse_args()
     saved = ROOT / "results/glimmer-t2"
     scores = read(saved / "scorecard.json")
     writes = read(saved / "writes.json")
     schemas = read(saved / "rebuilds.json")
-    for build in ("preview", "T2"):
-        for task in ("upsert", "checks"):
-            patch = ROOT / f"patches/glimmer-t2/{build}-{task}.patch"
+    builds = ("preview", "T2")
+    if args.ordered:
+        release = ROOT / "results/glimmer-2026.12.2"
+        records = read(release / "runs.json")["results"]
+        builds = ("2026.12.2",)
+        scores[builds[0]] = {k: v[builds[0]] for k, v in records.items()}
+        writes[builds[0]] = read(release / "writes.json")
+        if args.task != "upsert":
+            schemas[builds[0]] = read(release / "rebuilds.json")
+    for build in builds:
+        for task in ([args.task] if args.task else ("upsert", "checks")):
+            if args.ordered:
+                patch = ROOT / f"patches/glimmer-2026.12.2/{task}.patch"
+                check("production diff", sha(patch.read_bytes()), scores[build][task]["patch_sha256"])
+            else:
+                patch = ROOT / f"patches/glimmer-t2/{build}-{task}.patch"
             base = CARD["tasks"][task]["base"]
             with tempfile.TemporaryDirectory() as work:
                 source = Path(work) / "checkout"
@@ -105,7 +121,8 @@ def main():
                     expected = scores[build][task]["score"][suite]
                     check("pytest result", result.pop("rc"), int(bool(expected["failed"] or expected["errors"])))
                     check(suite, result, expected)
-                print(build, task, scores[build][task]["result"], "reproduced, including expected failures", flush=True)
+                a = scores[build][task]["score"]["acceptance"]
+                print(build, task, f"{a['passed']}/{a['total']}", "reproduced, including expected failures", flush=True)
 
 
 if __name__ == "__main__":

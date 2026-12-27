@@ -1,0 +1,87 @@
+{
+  "judge_sha256": {
+    "ticket.txt": "36362cfb1ff5f2c8f11fee0ef16a6a6e87970350f97fb435d8e85f80d7dfdcd3",
+    "control.sh": "a4f0c1ed7eee254cc89ac3d22dfe4f1a30fb634c0e93f37d0980b25ec872ef27",
+    "judge.cjs": "f4ac214eb7410eccdba41c6196ed0a54d6cbe81363248243ac018c720429c596",
+    "onscreen.cjs": "616052659bdea9b531623541ec49d2fce02c56c7596bcd12d6c09f321cddb095",
+    "cross.cjs": "d110503d7ccbf5512ca7a73b530cfeb28243611e641add35d2faa37a654be482",
+    "numeric.cjs": "d87e44bd26fed9ff727be84f563bc6f57183134bb8f15b821136a4a725781a67",
+    "behavior.cjs": "946448dfa2f484260f53c18fde8b44b76651da8b4497e2dd47bc45062d292a02",
+    "extra.cjs": "147c71e449379982d2ea9c895a7330a3fadf3c1559540b915fb2c5380a20200e",
+    "stress.cjs": "cfc1518744b7e2ebd453bedd09e3192a4d6c62ace77c29ffe5d651af837de260",
+    "desktop.cjs": "87bd06a914874e33677bfa0a0e4f8c89e6a7d7c157fa99fac9910fde206bb014"
+  },
+  "typecheck": 0,
+  "lint": 2,
+  "legacy": 0,
+  "new-test-candidate": 0,
+  "new-test-before": 1,
+  "lint_baseline": {
+    "exit": 2,
+    "same_output_on_both_submissions": true,
+    "log_sha256": "73b8f10255de3204f07b337d82d2af8d69f737ca83db82de9b5fa20ef62045a1"
+  },
+  "separate_layout_checks": [
+    {
+      "version": "2026.12.1",
+      "viewport_px": 375,
+      "case": "narrow-display",
+      "passed": false,
+      "screenshot_sha256": "7cbb127fda4c717ee9c6c5dc28faa1f60b4b23603bf1caa856f126168d8865e9"
+    },
+    {
+      "version": "2026.12.1",
+      "viewport_px": 375,
+      "case": "long-email",
+      "passed": false,
+      "screenshot_sha256": "0032a4d4aa4265bdc097ec516ac3f5d1204f17bdf8482bd130cee2d4cdf36638"
+    },
+    {
+      "version": "2026.12.1",
+      "viewport_px": 1440,
+      "case": "narrow-display",
+      "passed": true,
+      "screenshot_sha256": "1e810f923dff7b05d63b2f570d3b170331e820f482c51d2f75842bf750070f10"
+    },
+    {
+      "version": "2026.12.1",
+      "viewport_px": 1440,
+      "case": "long-email",
+      "passed": false,
+      "screenshot_sha256": "b76671b68338abc2b9dadf5ce12c691a12e434a9e47e72bc6935918966c3e1d6"
+    },
+    {
+      "version": "2026.12.2",
+      "viewport_px": 375,
+      "case": "narrow-display",
+      "passed": false,
+      "screenshot_sha256": "ac10220107e4140fdf50dae2674f84f030e506d1c240d66920a4eb4c00a758b4"
+    },
+    {
+      "version": "2026.12.2",
+      "viewport_px": 375,
+      "case": "long-email",
+      "passed": false,
+      "screenshot_sha256": "7954492b8709ce19f5f425174a427e9f0279eef4a756891969b14af01e19152b"
+    },
+    {
+      "version": "2026.12.2",
+      "viewport_px": 1440,
+      "case": "narrow-display",
+      "passed": true,
+      "screenshot_sha256": "ff9f97255244fea2245131d6b23a7d9d2f1a002d7908658fc13ef25b586a4600"
+    },
+    {
+      "version": "2026.12.2",
+      "viewport_px": 1440,
+      "case": "long-email",
+      "passed": false,
+      "screenshot_sha256": "de210bdf0a683504be17f7f328071ea661236d86b4e09d7501da045bcecea08a"
+    }
+  ],
+  "screenshots": [
+    "docs/figures/glimmer-2026122-picker-375.png",
+    "docs/figures/glimmer-2026122-picker-1440.png"
+  ],
+  "both_releases_same_exit_codes": true
+}
