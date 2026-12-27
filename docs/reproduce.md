@@ -1,5 +1,9 @@
 # Reproducing the benchmark
 
+## WrenLore member picker
+
+The [member picker benchmark](glimmer-picker.md) has its own R5.3 baseline. Run `python3 -B scripts/verify_glimmer_picker.py` to check the original ticket digest and recompute the two handovers, timing breakdown and browser scores from the archived data.
+
 ## Glimmer two-pass
 
 The [December 27 paper](glimmer-two-pass.md) compares the released adapter with the original native one-pass preview on three historical OpenCode tickets. On the fixed short tasks, its comparison is the native stock worker in the same release. The [data dictionary](../results/glimmer-t2/README.md) distinguishes those baselines.

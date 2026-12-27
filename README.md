@@ -2,6 +2,8 @@
 
 ## December 27 · Does a second pass pay for itself?
 
+**[Four minutes earlier, despite slower decoding](docs/glimmer-picker.md)**. Glimmer two-pass finished the WrenLore picker in 19m34s against 23m33s for native R5.3. Both ran xhigh. The loop used 30.2% fewer tokens and avoided six browser timeouts. Desktop passed 12/12, mobile 10/12. See the screenshots and the separate wrapping check.
+
 **[Six rows in, eight writes out](docs/glimmer-two-pass.md)**. The released Glimmer two-pass adapter finished our three OpenCode tasks 5m55s sooner than the first one-pass preview, with 17% fewer main-session tokens. Both blocked the WrenLore PR. SQLite fell from 29/29 to 27/29. A trigger caught duplicate updates in a passing patch. Those are historical runs, one per task and build.
 
 On [72 fresh short questions](docs/figures/glimmer-t2-modes.png), two-pass immediate matched stock xhigh at 72/72 in 44 fewer seconds. With both set to immediate, stock was 76 seconds faster and scored 67/72. With both set to xhigh, stock was 88 seconds faster and both scored 72/72. The paper includes the four-way comparison, six recovery attempts and a matched training-precision study.

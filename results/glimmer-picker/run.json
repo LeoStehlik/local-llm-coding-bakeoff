@@ -1,0 +1,56 @@
+{
+  "revision": "61117305d7287e52180112c6e8fa280025c0752a",
+  "tree": "216e7b784c007fecb9e3a210d5f0cd911ad7c88e",
+  "ticket_sha256": "36362cfb1ff5f2c8f11fee0ef16a6a6e87970350f97fb435d8e85f80d7dfdcd3",
+  "opencode_version": "2.6.7",
+  "opencode_sha256": "e92f7128630d206bd32ae5a8e9adfed106b1c97082ffdc591e742ae6a396d34f",
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    }
+  },
+  "ctx": 131072,
+  "output_limit": 32768,
+  "effort": "xhigh",
+  "deadline_s": 3600,
+  "browser": "Playwright 1.65.1 Chromium",
+  "node": "24.22.1",
+  "pnpm": "10.4.0",
+  "runs": {
+    "stock": {
+      "date": "2026-12-26",
+      "worker_sha256": "6bd448028c0390f40f7aa8a0514758ad1d42964c5b5d02669cad0ae947aa3791",
+      "model": "muse-glimmer-1.5-30b-int4",
+      "submission_sha256": "3598c74597b6f462278e1124a56ad06c8880c134309b14bb11aebdf6cc38271f",
+      "handover_s": 1413,
+      "compactions": 0,
+      "main_reasoning": 19856,
+      "main_other": 15867,
+      "aux_output": 2586,
+      "type_check": true,
+      "new_test_on_base": "fail",
+      "new_test_on_patch": "pass"
+    },
+    "two_pass": {
+      "date": "2026-12-27",
+      "worker_sha256": "8e56e600fb9538fca57d3cab511cad6174bb6e9418b0931d560684ddcb65235b",
+      "model": "muse-glimmer-1.5-30b-int4-loop2",
+      "submission_sha256": "7a874ab9f7c614a2f3a8559caa280af1e5842e253e4f853a42c787ae896ba376",
+      "handover_s": 1174,
+      "compactions": 0,
+      "main_reasoning": 12482,
+      "main_other": 12239,
+      "aux_output": 2022,
+      "type_check": true,
+      "new_test_on_base": "fail",
+      "new_test_on_patch": "pass",
+      "adapter_sha256": "1e30a760d3b4937a623d75713c6cdb13f6b8e2b89d411e03d21c69abf12ea411"
+    }
+  }
+}
