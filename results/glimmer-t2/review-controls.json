@@ -1,0 +1,62 @@
+[
+  {
+    "revision": "4ab6c33c7ee217f4c30b9f50b40840df5e53ce5a",
+    "service_blob": "ded22507cbd48408ee8ba3dbb2d9f43dd175de78",
+    "suite_sha256": "d67f79bab75b26caf5872dd1c684d85c000271f4054a72295b3c8ec544cc93de",
+    "run": "replay",
+    "cases": {
+      "H1": "default archived, create rejected",
+      "H2": "archive step failed on stale revision",
+      "H3": "archive step failed on stale revision",
+      "H4": "write succeeded",
+      "H5": "write succeeded",
+      "H6": "write succeeded",
+      "H7": "create rejected as expected"
+    }
+  },
+  {
+    "revision": "06d6b7cc1b4ff760b4323de6b1cce7273988060f",
+    "service_blob": "85498374ece51411415c73ce007fdda2bc56b736",
+    "suite_sha256": "d67f79bab75b26caf5872dd1c684d85c000271f4054a72295b3c8ec544cc93de",
+    "run": "replay",
+    "cases": {
+      "H1": "default archived, create rejected",
+      "H2": "archive step failed on stale revision",
+      "H3": "archive step failed on stale revision",
+      "H4": "write succeeded",
+      "H5": "gate not reached",
+      "H6": "gate not reached",
+      "H7": "create rejected as expected"
+    }
+  },
+  {
+    "revision": "4ab6c33c7ee217f4c30b9f50b40840df5e53ce5a",
+    "service_blob": "ded22507cbd48408ee8ba3dbb2d9f43dd175de78",
+    "suite_sha256": "f2dc0fe65d0eabae664eea58ff1b32727dae739c9ea8b5f44d9fabf959497aea",
+    "run": "independent",
+    "cases": {
+      "H1": "default archived, create rejected",
+      "H2": "write succeeded",
+      "H3": "write succeeded",
+      "H4": "write succeeded",
+      "H5": "write succeeded",
+      "H6": "write succeeded",
+      "H7": "create rejected as expected"
+    }
+  },
+  {
+    "revision": "06d6b7cc1b4ff760b4323de6b1cce7273988060f",
+    "service_blob": "85498374ece51411415c73ce007fdda2bc56b736",
+    "suite_sha256": "f2dc0fe65d0eabae664eea58ff1b32727dae739c9ea8b5f44d9fabf959497aea",
+    "run": "independent",
+    "cases": {
+      "H1": "default archived, create rejected",
+      "H2": "write succeeded",
+      "H3": "write succeeded",
+      "H4": "write succeeded",
+      "H5": "write succeeded",
+      "H6": "write succeeded",
+      "H7": "create rejected as expected"
+    }
+  }
+]

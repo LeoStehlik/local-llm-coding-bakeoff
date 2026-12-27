@@ -1,0 +1,87 @@
+{
+  "ledger_sha256": "105d22a7653bd0e54abc275563919108d1cd753b7bc342a7a56e9686d3e0169c",
+  "immediate144": {
+    "stock": {
+      "n": 144,
+      "passed": 131,
+      "tokens": 395,
+      "wall": 331.429,
+      "prefill": 319.6049,
+      "decode": 11.7772
+    },
+    "local150": {
+      "n": 144,
+      "passed": 144,
+      "tokens": 395,
+      "wall": 483.131,
+      "prefill": 467.7635,
+      "decode": 15.3195
+    },
+    "gains": [
+      "2026122701/invoice-06",
+      "2026122701/priority-09",
+      "2026122701/invoice-01",
+      "2026122701/changes-00",
+      "2026122701/invoice-02",
+      "2026122702/priority-07",
+      "2026122702/changes-04",
+      "2026122702/priority-10",
+      "2026122702/changes-03",
+      "2026122702/priority-08",
+      "2026122702/changes-02",
+      "2026122702/changes-11",
+      "2026122702/changes-10"
+    ],
+    "losses": [],
+    "faster": 0
+  },
+  "immediate72": {
+    "stock": {
+      "n": 72,
+      "passed": 67,
+      "tokens": 198,
+      "wall": 165.482,
+      "prefill": 159.5618,
+      "decode": 5.894
+    },
+    "local150": {
+      "n": 72,
+      "passed": 72,
+      "tokens": 198,
+      "wall": 241.603,
+      "prefill": 233.9166,
+      "decode": 7.6595
+    },
+    "gains": [
+      "2026122701/invoice-06",
+      "2026122701/priority-09",
+      "2026122701/invoice-01",
+      "2026122701/changes-00",
+      "2026122701/invoice-02"
+    ],
+    "losses": [],
+    "faster": 0
+  },
+  "xhigh72": {
+    "stock": {
+      "n": 72,
+      "passed": 72,
+      "tokens": 13812,
+      "wall": 285.582,
+      "prefill": 160.4481,
+      "decode": 125.1052
+    },
+    "local150": {
+      "n": 72,
+      "passed": 72,
+      "tokens": 12206,
+      "wall": 373.456,
+      "prefill": 234.2294,
+      "decode": 139.199
+    },
+    "gains": [],
+    "losses": [],
+    "faster": 2
+  },
+  "immediate_vs_long_wins": 63
+}

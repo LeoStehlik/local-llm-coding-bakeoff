@@ -1,5 +1,30 @@
 # Reproducing the benchmark
 
+## Glimmer two-pass
+
+The [December 27 paper](glimmer-two-pass.md) compares the released adapter with the original native one-pass preview on three historical OpenCode tickets. On the fixed short tasks, its comparison is the native stock worker in the same release. The [data dictionary](../results/glimmer-t2/README.md) distinguishes those baselines.
+
+From the repository root, verify the digests and recompute the results with Python 3.10+ and its standard library.
+
+```bash
+sha256sum --quiet -c SHA256SUMS
+python3 -B scripts/verify_glimmer_t2.py
+```
+
+The check joins 325 main-session records to the scorecard and all 148 two-pass requests to the serving counts. It verifies the 72-question comparisons, the two 144-question immediate totals, the graded repair records, the paired 42 and the H100 recipe controls. The 42-problem direct evaluation and the 22-task HTTP comparison have different delivery policies.
+
+To execute all four SQLite submissions on CPU, use a local checkout with the two upstream revisions and the offline image. Skip the first two commands if you already have them.
+
+```bash
+git clone --bare https://github.com/simonw/sqlite-utils.git ../sqlite-utils-fixture.git
+docker build -t qwen-coding-replay:20261204 environment
+python3 -B scripts/replay_glimmer_t2.py --upstream ../sqlite-utils-fixture.git --full
+```
+
+The replay uses disposable snapshots, one patch per snapshot. Containers run without networking. It checks the ordered trigger logs, seven wide-table cases, four statement layouts, the original and repeated schema transformations, acceptance tests and regressions. Add the full original suites with the flag shown. An exit code of zero means the saved observations reproduced, **including** the duplicate writes and the 13/15 schema score.
+
+No weights are needed for either check. Neither command starts an agent, repeats training or reruns a PostgreSQL review. To run your own inference comparison see the [tagged release guide](https://github.com/LeoStehlik/skeptikal-strata/blob/v2026.12.1/docs/GLIMMER_T2.md#run-the-experiment).
+
 ## December 26 · Reasoning effort and time to handoff
 
 The [effort comparison](qwen4-effort.md) and [time breakdown](time-to-handoff.md) share `scripts/verify_effort.py`. From the repository root, use Python 3.10+ and the standard library for the saved data.

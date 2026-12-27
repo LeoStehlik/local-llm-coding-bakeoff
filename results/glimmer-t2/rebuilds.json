@@ -1,0 +1,82 @@
+{
+  "preview": {
+    "before": "CREATE TABLE t(v int check(v>0 -- last line\n))",
+    "rebuilt": true,
+    "after": "CREATE TABLE \"t\" (\n   \"v\" INTEGER check(v>0 -- last line\n)\n)",
+    "enforced": true,
+    "columns": "CREATE TABLE \"t\" (\n   /*before_b*/\n   \"b\" INTEGER,\n   /*after_b*/\n   /*before_a*/\n   \"title\" TEXT\n   /*after_a*/\n)",
+    "drops": {
+      "b": {
+        "drop": "b",
+        "valid": false,
+        "first": "CREATE TABLE \"t\" (\n   /*before_b*/\n   \"b\" INTEGER,\n   /*after_b*/\n   /*before_a*/\n   \"title\" TEXT\n   /*after_a*/\n)",
+        "second": "CREATE TABLE \"t\" (\n   /*after_b*/\n   /*before_a*/\n   \"title\" TEXT\n   /*after_a*/\n)",
+        "expected": [
+          "before_a",
+          "after_a"
+        ],
+        "found": [
+          "before_a",
+          "after_a",
+          "after_b"
+        ]
+      },
+      "title": {
+        "drop": "title",
+        "valid": false,
+        "first": "CREATE TABLE \"t\" (\n   /*before_b*/\n   \"b\" INTEGER,\n   /*after_b*/\n   /*before_a*/\n   \"title\" TEXT\n   /*after_a*/\n)",
+        "second": "CREATE TABLE \"t\" (\n   /*before_b*/\n   \"b\" INTEGER\n)",
+        "expected": [
+          "before_b",
+          "after_b"
+        ],
+        "found": [
+          "before_b"
+        ]
+      },
+      "commit": "f726ea4a65c3ce9eaff67057908ee8f2fe7f81e0",
+      "patch_sha256": "56a4ab9c9691c062b8b12550087a26177b951f8e9b6ecad2356c0d0a77782b1f"
+    }
+  },
+  "T2": {
+    "before": "CREATE TABLE t(v int check(v>0 -- last line\n))",
+    "rebuilt": false,
+    "error": "OperationalError near \";\": syntax error",
+    "after": "CREATE TABLE t(v int check(v>0 -- last line\n))",
+    "enforced": true,
+    "columns": "CREATE TABLE \"t\" (\n   \"b\" INTEGER, /*after_b*/ /*before_c*/\n   /*before_a*/\n   \"title\" TEXT /*after_a*/ /*before_b*/\n)",
+    "drops": {
+      "b": {
+        "drop": "b",
+        "valid": false,
+        "first": "CREATE TABLE \"t\" (\n   \"b\" INTEGER, /*after_b*/ /*before_c*/\n   /*before_a*/\n   \"title\" TEXT /*after_a*/ /*before_b*/\n)",
+        "second": "CREATE TABLE \"t\" (\n   /*before_a*/\n   \"title\" TEXT /*after_a*/ /*before_b*/\n)",
+        "expected": [
+          "before_a",
+          "after_a"
+        ],
+        "found": [
+          "before_a",
+          "after_a",
+          "before_b"
+        ]
+      },
+      "title": {
+        "drop": "title",
+        "valid": false,
+        "first": "CREATE TABLE \"t\" (\n   \"b\" INTEGER, /*after_b*/ /*before_c*/\n   /*before_a*/\n   \"title\" TEXT /*after_a*/ /*before_b*/\n)",
+        "second": "CREATE TABLE \"t\" (\n   \"b\" INTEGER /*after_b*/ /*before_c*/\n)",
+        "expected": [
+          "before_b",
+          "after_b"
+        ],
+        "found": [
+          "after_b",
+          "before_c"
+        ]
+      },
+      "commit": "f726ea4a65c3ce9eaff67057908ee8f2fe7f81e0",
+      "patch_sha256": "a1de5ae3a9eb50613fb923c537a8deaf48139fea1c0fd2c43f4e92f27aace32c"
+    }
+  }
+}

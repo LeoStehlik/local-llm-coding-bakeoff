@@ -1,0 +1,39 @@
+{
+  "tickets": {
+    "upsert": {
+      "opencode_version": "2.3.2",
+      "opencode_sha256": "e6543f6e5c39c40971ba38afd1819ac852c29ac735b5a89065d3d148d47f27ad",
+      "prompt_sha256": "6e4740e01cdea0e9f5968f444bf33f85160cd2067a2ee9266661420fcba97d87",
+      "base": "8c3da23ae856055a67bb5325364e52fde8074ec4"
+    },
+    "checks": {
+      "opencode_version": "2.3.2",
+      "opencode_sha256": "e6543f6e5c39c40971ba38afd1819ac852c29ac735b5a89065d3d148d47f27ad",
+      "prompt_sha256": "26d68fcfa8b8a636e7fa5467a7affccebfa8b0982dc0477202267fcc8234ac37",
+      "base": "f726ea4a65c3ce9eaff67057908ee8f2fe7f81e0"
+    },
+    "review": {
+      "opencode_version": "2.3.2",
+      "opencode_sha256": "e6543f6e5c39c40971ba38afd1819ac852c29ac735b5a89065d3d148d47f27ad",
+      "prompt_sha256": "9092ecfe624a768dd1627fdf1a07e866d48c72cc6965317a2f27ad0e07d9e7d3",
+      "helper_sha256": "0d261c8657e58774462e156fccaebdce2b6fd4616f01c83f06235203a3d2b6e4",
+      "head": "4ab6c33c7ee217f4c30b9f50b40840df5e53ce5a"
+    }
+  },
+  "model": "muse-glimmer-1.5-30b-int4-loop2",
+  "effort": "xhigh",
+  "context": 131072,
+  "chunk": 2048,
+  "draft": "INT4-assistant",
+  "cache_mib": 4096,
+  "tag": "v2026.12.1",
+  "t2_main_parameters": {
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "top_k": 20,
+    "max_tokens": 32768,
+    "min_p": 0,
+    "presence_penalty": 0,
+    "repeat_penalty": 1
+  }
+}
