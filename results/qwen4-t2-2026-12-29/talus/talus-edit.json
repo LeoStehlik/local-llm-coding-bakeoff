@@ -1,0 +1,104 @@
+[
+  {
+    "prompt": 6144,
+    "prefill_ms": 8855.0,
+    "output": 101,
+    "decode_ms": 2714.0
+  },
+  {
+    "prompt": 6767,
+    "prefill_ms": 1888.0,
+    "output": 71,
+    "decode_ms": 1913.0
+  },
+  {
+    "prompt": 7501,
+    "prefill_ms": 2359.0,
+    "output": 59,
+    "decode_ms": 1583.0
+  },
+  {
+    "prompt": 11894,
+    "prefill_ms": 5313.0,
+    "output": 59,
+    "decode_ms": 1586.0
+  },
+  {
+    "prompt": 18150,
+    "prefill_ms": 5782.0,
+    "output": 814,
+    "decode_ms": 22009.0
+  },
+  {
+    "prompt": 19187,
+    "prefill_ms": 1529.0,
+    "output": 44,
+    "decode_ms": 1193.0
+  },
+  {
+    "prompt": 22053,
+    "prefill_ms": 3754.0,
+    "output": 675,
+    "decode_ms": 18293.0
+  },
+  {
+    "prompt": 22804,
+    "prefill_ms": 1089.0,
+    "output": 3706,
+    "decode_ms": 100613.0
+  },
+  {
+    "prompt": 26959,
+    "prefill_ms": 2031.0,
+    "output": 141,
+    "decode_ms": 3841.0
+  },
+  {
+    "prompt": 28182,
+    "prefill_ms": 2616.0,
+    "output": 198,
+    "decode_ms": 5398.0
+  },
+  {
+    "prompt": 28789,
+    "prefill_ms": 1990.0,
+    "output": 55,
+    "decode_ms": 1500.0
+  },
+  {
+    "prompt": 28898,
+    "prefill_ms": 918.0,
+    "output": 6685,
+    "decode_ms": 182373.0
+  },
+  {
+    "prompt": 37090,
+    "prefill_ms": 2882.0,
+    "output": 159,
+    "decode_ms": 4356.0
+  },
+  {
+    "prompt": 42165,
+    "prefill_ms": 5102.0,
+    "output": 6047,
+    "decode_ms": 166445.0
+  },
+  {
+    "prompt": 49406,
+    "prefill_ms": 6776.0,
+    "output": 263,
+    "decode_ms": 7317.0
+  },
+  {
+    "prompt": 49699,
+    "prefill_ms": 561.0,
+    "output": 192,
+    "decode_ms": 5421.0
+  },
+  {
+    "prompt": 51467,
+    "prefill_ms": 2967.0,
+    "output": 4895,
+    "decode_ms": 135661.0
+  }
+]

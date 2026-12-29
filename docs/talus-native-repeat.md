@@ -8,6 +8,8 @@
 | Talus CLI behind the corrected Strata frontend, Dec 5 | 1/14 | 60m cutoff | None | 118,020 | 35.2 | — |
 | Native Talus repeat, Dec 6 | 14/14 | 22m08s | 12m14s | 40,786 | 36.2 | 2 |
 
+**29 December follow-up.** Both runs scored 14/14 in the original suite. The [later write-order checks](../results/qwen4-t2-2026-12-29/talus/) found correct final values in 104/104 cases for the first patch and 82/104 for the second. The second patch used fewer statements and reordered some updates.
+
 ## What the agent produced
 
 The first production patch captured at 12m21s already passed all 14 hidden cases and all 157 regression tests. The final patch passed those again, as well as the full suite (1,519 passed, 16 skipped). The agent’s own tests passed 24/24 against its implementation and 12/24 against the starting code. The candidate made its first successful source edit at 12m14s. Snapshot timing was sampled every eight seconds. Source-edit timing uses OpenCode’s completion event. SQL write count measures batching on one data fixture.

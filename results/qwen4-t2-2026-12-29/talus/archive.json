@@ -1,0 +1,3711 @@
+{
+  "base": "8c3da23ae856055a67bb5325364e52fde8074ec4",
+  "fixtures": {
+    "check_upserts.py": "de6b6a4af4408a09957e08e46b3f2e16313404a44f8b5c02245f97fb9870c8c8",
+    "order_probe.py": "9ce6436ade9e9c99a6b73a42b6717df1898e46de8266d02a573ab157296eb0a8"
+  },
+  "image_id": "sha256:8e2b076126a6c1f174a8934f76d93bfe6e7755ea54ec654512053ef9fb073308",
+  "patches": {
+    "strata-native-repeat": {
+      "exit": 1,
+      "order": {
+        "integer_affinity": {
+          "bulk": {
+            "final": [
+              [
+                1,
+                3,
+                2
+              ]
+            ],
+            "updates": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                2,
+                2
+              ],
+              [
+                1,
+                3,
+                2
+              ]
+            ]
+          },
+          "sequential": {
+            "final": [
+              [
+                1,
+                3,
+                2
+              ]
+            ],
+            "updates": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                2,
+                2
+              ],
+              [
+                1,
+                3,
+                2
+              ]
+            ]
+          }
+        },
+        "same_key": {
+          "bulk": {
+            "final": [
+              [
+                1,
+                3,
+                2
+              ]
+            ],
+            "updates": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                2,
+                2
+              ],
+              [
+                1,
+                3,
+                2
+              ]
+            ]
+          },
+          "sequential": {
+            "final": [
+              [
+                1,
+                3,
+                2
+              ]
+            ],
+            "updates": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                2,
+                2
+              ],
+              [
+                1,
+                3,
+                2
+              ]
+            ]
+          }
+        }
+      },
+      "sha256": "b6b981987ad9eb8616cdd76b0e55d196bd63d76620c9658889525525f4335908",
+      "writes": {
+        "probes": {
+          "mixed-0-19-18": {
+            "expected": 39,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 52
+          },
+          "mixed-0-19-40": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-19-9": {
+            "expected": 39,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 66
+          },
+          "mixed-0-19-999": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-39-18": {
+            "expected": 39,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 106
+          },
+          "mixed-0-39-40": {
+            "expected": 39,
+            "first_bad": 10,
+            "payload": true,
+            "trace": false,
+            "writes": 49
+          },
+          "mixed-0-39-9": {
+            "expected": 39,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 134
+          },
+          "mixed-0-39-999": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-7-18": {
+            "expected": 39,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 41
+          },
+          "mixed-0-7-40": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-7-9": {
+            "expected": 39,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 45
+          },
+          "mixed-0-7-999": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-1-19-18": {
+            "expected": 71,
+            "first_bad": 4,
+            "payload": true,
+            "trace": false,
+            "writes": 87
+          },
+          "mixed-1-19-40": {
+            "expected": 71,
+            "first_bad": 38,
+            "payload": true,
+            "trace": false,
+            "writes": 79
+          },
+          "mixed-1-19-9": {
+            "expected": 71,
+            "first_bad": 9,
+            "payload": true,
+            "trace": false,
+            "writes": 220
+          },
+          "mixed-1-19-999": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-7-18": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-7-40": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-7-9": {
+            "expected": 71,
+            "first_bad": 7,
+            "payload": true,
+            "trace": false,
+            "writes": 85
+          },
+          "mixed-1-7-999": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-71-18": {
+            "expected": 71,
+            "first_bad": 4,
+            "payload": true,
+            "trace": false,
+            "writes": 756
+          },
+          "mixed-1-71-40": {
+            "expected": 71,
+            "first_bad": 17,
+            "payload": true,
+            "trace": false,
+            "writes": 263
+          },
+          "mixed-1-71-9": {
+            "expected": 71,
+            "first_bad": 8,
+            "payload": true,
+            "trace": false,
+            "writes": 3702
+          },
+          "mixed-1-71-999": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-2-19-18": {
+            "expected": 44,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 66
+          },
+          "mixed-2-19-40": {
+            "expected": 44,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 44
+          },
+          "mixed-2-19-9": {
+            "expected": 44,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 138
+          },
+          "mixed-2-19-999": {
+            "expected": 44,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 44
+          },
+          "mixed-2-44-18": {
+            "expected": 44,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 144
+          },
+          "mixed-2-44-40": {
+            "expected": 44,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 44
+          },
+          "mixed-2-44-9": {
+            "expected": 44,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 538
+          },
+          "mixed-2-44-999": {
+            "expected": 44,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 44
+          },
+          "mixed-2-7-18": {
+            "expected": 44,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 44
+          },
+          "mixed-2-7-40": {
+            "expected": 44,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 44
+          },
+          "mixed-2-7-9": {
+            "expected": 44,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 54
+          },
+          "mixed-2-7-999": {
+            "expected": 44,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 44
+          },
+          "mixed-3-19-18": {
+            "expected": 31,
+            "first_bad": 5,
+            "payload": true,
+            "trace": false,
+            "writes": 70
+          },
+          "mixed-3-19-40": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-3-19-9": {
+            "expected": 31,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 167
+          },
+          "mixed-3-19-999": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-3-31-18": {
+            "expected": 31,
+            "first_bad": 5,
+            "payload": true,
+            "trace": false,
+            "writes": 190
+          },
+          "mixed-3-31-40": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-3-31-9": {
+            "expected": 31,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 331
+          },
+          "mixed-3-31-999": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-3-7-18": {
+            "expected": 31,
+            "first_bad": 14,
+            "payload": true,
+            "trace": false,
+            "writes": 32
+          },
+          "mixed-3-7-40": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-3-7-9": {
+            "expected": 31,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 37
+          },
+          "mixed-3-7-999": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-4-19-18": {
+            "expected": 40,
+            "first_bad": 5,
+            "payload": true,
+            "trace": false,
+            "writes": 60
+          },
+          "mixed-4-19-40": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-4-19-9": {
+            "expected": 40,
+            "first_bad": 9,
+            "payload": true,
+            "trace": false,
+            "writes": 136
+          },
+          "mixed-4-19-999": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-4-40-18": {
+            "expected": 40,
+            "first_bad": 5,
+            "payload": true,
+            "trace": false,
+            "writes": 266
+          },
+          "mixed-4-40-40": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-4-40-9": {
+            "expected": 40,
+            "first_bad": 5,
+            "payload": true,
+            "trace": false,
+            "writes": 762
+          },
+          "mixed-4-40-999": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-4-7-18": {
+            "expected": 40,
+            "first_bad": 28,
+            "payload": true,
+            "trace": false,
+            "writes": 42
+          },
+          "mixed-4-7-40": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-4-7-9": {
+            "expected": 40,
+            "first_bad": 7,
+            "payload": true,
+            "trace": false,
+            "writes": 50
+          },
+          "mixed-4-7-999": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-5-19-18": {
+            "expected": 38,
+            "first_bad": 25,
+            "payload": true,
+            "trace": false,
+            "writes": 44
+          },
+          "mixed-5-19-40": {
+            "expected": 38,
+            "first_bad": 25,
+            "payload": true,
+            "trace": false,
+            "writes": 44
+          },
+          "mixed-5-19-9": {
+            "expected": 38,
+            "first_bad": 3,
+            "payload": true,
+            "trace": false,
+            "writes": 155
+          },
+          "mixed-5-19-999": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-5-38-18": {
+            "expected": 38,
+            "first_bad": 12,
+            "payload": true,
+            "trace": false,
+            "writes": 100
+          },
+          "mixed-5-38-40": {
+            "expected": 38,
+            "first_bad": 25,
+            "payload": true,
+            "trace": false,
+            "writes": 69
+          },
+          "mixed-5-38-9": {
+            "expected": 38,
+            "first_bad": 3,
+            "payload": true,
+            "trace": false,
+            "writes": 624
+          },
+          "mixed-5-38-999": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-5-7-18": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-5-7-40": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-5-7-9": {
+            "expected": 38,
+            "first_bad": 3,
+            "payload": true,
+            "trace": false,
+            "writes": 49
+          },
+          "mixed-5-7-999": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-6-19-18": {
+            "expected": 36,
+            "first_bad": 10,
+            "payload": true,
+            "trace": false,
+            "writes": 57
+          },
+          "mixed-6-19-40": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-19-9": {
+            "expected": 36,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 97
+          },
+          "mixed-6-19-999": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-36-18": {
+            "expected": 36,
+            "first_bad": 10,
+            "payload": true,
+            "trace": false,
+            "writes": 131
+          },
+          "mixed-6-36-40": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-36-9": {
+            "expected": 36,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 292
+          },
+          "mixed-6-36-999": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-7-18": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-7-40": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-7-9": {
+            "expected": 36,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 40
+          },
+          "mixed-6-7-999": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-7-19-18": {
+            "expected": 70,
+            "first_bad": 14,
+            "payload": true,
+            "trace": false,
+            "writes": 115
+          },
+          "mixed-7-19-40": {
+            "expected": 70,
+            "first_bad": 38,
+            "payload": true,
+            "trace": false,
+            "writes": 78
+          },
+          "mixed-7-19-9": {
+            "expected": 70,
+            "first_bad": 14,
+            "payload": true,
+            "trace": false,
+            "writes": 169
+          },
+          "mixed-7-19-999": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-7-18": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-7-40": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-7-9": {
+            "expected": 70,
+            "first_bad": 14,
+            "payload": true,
+            "trace": false,
+            "writes": 74
+          },
+          "mixed-7-7-999": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-70-18": {
+            "expected": 70,
+            "first_bad": 17,
+            "payload": true,
+            "trace": false,
+            "writes": 981
+          },
+          "mixed-7-70-40": {
+            "expected": 70,
+            "first_bad": 14,
+            "payload": true,
+            "trace": false,
+            "writes": 278
+          },
+          "mixed-7-70-9": {
+            "expected": 70,
+            "first_bad": 14,
+            "payload": true,
+            "trace": false,
+            "writes": 3081
+          },
+          "mixed-7-70-999": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "tiny-3-33": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          },
+          "tiny-3-6": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          },
+          "tiny-3-7": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          },
+          "tiny-3-8": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          },
+          "tiny-6-33": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          },
+          "tiny-6-6": {
+            "expected": 6,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 8
+          },
+          "tiny-6-7": {
+            "expected": 6,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 8
+          },
+          "tiny-6-8": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          }
+        },
+        "revisions": [
+          {
+            "bad_revisions": [],
+            "batch": 100,
+            "limit": 1078,
+            "payload_ok": true,
+            "rows": 100,
+            "width": 11
+          },
+          {
+            "bad_revisions": [
+              [
+                0,
+                2
+              ],
+              [
+                99,
+                2
+              ]
+            ],
+            "batch": 100,
+            "limit": 1077,
+            "payload_ok": true,
+            "rows": 100,
+            "width": 11
+          },
+          {
+            "bad_revisions": [
+              [
+                0,
+                2
+              ],
+              [
+                99,
+                2
+              ]
+            ],
+            "batch": 100,
+            "limit": 999,
+            "payload_ok": true,
+            "rows": 100,
+            "width": 11
+          },
+          {
+            "bad_revisions": [],
+            "batch": 50,
+            "limit": 999,
+            "payload_ok": true,
+            "rows": 100,
+            "width": 11
+          },
+          {
+            "bad_revisions": [],
+            "batch": 499,
+            "limit": 250000,
+            "payload_ok": true,
+            "rows": 499,
+            "width": 503
+          },
+          {
+            "bad_revisions": [
+              [
+                0,
+                2
+              ],
+              [
+                498,
+                2
+              ]
+            ],
+            "batch": 499,
+            "limit": 250000,
+            "payload_ok": true,
+            "rows": 499,
+            "width": 504
+          },
+          {
+            "bad_revisions": [],
+            "batch": 200,
+            "limit": 250000,
+            "payload_ok": true,
+            "rows": 499,
+            "width": 504
+          }
+        ],
+        "sqlite": "3.46.1"
+      }
+    },
+    "talus-mtp": {
+      "exit": 1,
+      "order": {
+        "integer_affinity": {
+          "bulk": {
+            "final": [
+              [
+                1,
+                3,
+                2
+              ]
+            ],
+            "updates": [
+              [
+                1,
+                2,
+                2
+              ],
+              [
+                1,
+                1,
+                2
+              ],
+              [
+                1,
+                3,
+                2
+              ]
+            ]
+          },
+          "sequential": {
+            "final": [
+              [
+                1,
+                3,
+                2
+              ]
+            ],
+            "updates": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                2,
+                2
+              ],
+              [
+                1,
+                3,
+                2
+              ]
+            ]
+          }
+        },
+        "same_key": {
+          "bulk": {
+            "final": [
+              [
+                1,
+                3,
+                2
+              ]
+            ],
+            "updates": [
+              [
+                1,
+                2,
+                2
+              ],
+              [
+                1,
+                1,
+                2
+              ],
+              [
+                1,
+                3,
+                2
+              ]
+            ]
+          },
+          "sequential": {
+            "final": [
+              [
+                1,
+                3,
+                2
+              ]
+            ],
+            "updates": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                2,
+                2
+              ],
+              [
+                1,
+                3,
+                2
+              ]
+            ]
+          }
+        }
+      },
+      "sha256": "ae2283ea2788724758b7d690f87d08fcfb0905b236d37e061bad5b7817f7aefc",
+      "writes": {
+        "probes": {
+          "mixed-0-19-18": {
+            "expected": 39,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 52
+          },
+          "mixed-0-19-40": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-19-9": {
+            "expected": 39,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 66
+          },
+          "mixed-0-19-999": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-39-18": {
+            "expected": 39,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 106
+          },
+          "mixed-0-39-40": {
+            "expected": 39,
+            "first_bad": 10,
+            "payload": true,
+            "trace": false,
+            "writes": 49
+          },
+          "mixed-0-39-9": {
+            "expected": 39,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 134
+          },
+          "mixed-0-39-999": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-7-18": {
+            "expected": 39,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 41
+          },
+          "mixed-0-7-40": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-7-9": {
+            "expected": 39,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 45
+          },
+          "mixed-0-7-999": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-1-19-18": {
+            "expected": 71,
+            "first_bad": 4,
+            "payload": true,
+            "trace": false,
+            "writes": 87
+          },
+          "mixed-1-19-40": {
+            "expected": 71,
+            "first_bad": 38,
+            "payload": true,
+            "trace": false,
+            "writes": 79
+          },
+          "mixed-1-19-9": {
+            "expected": 71,
+            "first_bad": 9,
+            "payload": true,
+            "trace": false,
+            "writes": 220
+          },
+          "mixed-1-19-999": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-7-18": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-7-40": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-7-9": {
+            "expected": 71,
+            "first_bad": 7,
+            "payload": true,
+            "trace": false,
+            "writes": 85
+          },
+          "mixed-1-7-999": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-71-18": {
+            "expected": 71,
+            "first_bad": 4,
+            "payload": true,
+            "trace": false,
+            "writes": 752
+          },
+          "mixed-1-71-40": {
+            "expected": 71,
+            "first_bad": 17,
+            "payload": true,
+            "trace": false,
+            "writes": 259
+          },
+          "mixed-1-71-9": {
+            "expected": 71,
+            "first_bad": 8,
+            "payload": true,
+            "trace": false,
+            "writes": 3085
+          },
+          "mixed-1-71-999": {
+            "expected": 71,
+            "first_bad": 17,
+            "payload": false,
+            "trace": false,
+            "writes": 71
+          },
+          "mixed-2-19-18": {
+            "expected": 44,
+            "first_bad": 1,
+            "payload": false,
+            "trace": false,
+            "writes": 66
+          },
+          "mixed-2-19-40": {
+            "expected": 44,
+            "first_bad": 19,
+            "payload": false,
+            "trace": false,
+            "writes": 44
+          },
+          "mixed-2-19-9": {
+            "expected": 44,
+            "first_bad": 1,
+            "payload": false,
+            "trace": false,
+            "writes": 159
+          },
+          "mixed-2-19-999": {
+            "expected": 44,
+            "first_bad": 19,
+            "payload": false,
+            "trace": false,
+            "writes": 44
+          },
+          "mixed-2-44-18": {
+            "expected": 44,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 81
+          },
+          "mixed-2-44-40": {
+            "expected": 44,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 62
+          },
+          "mixed-2-44-9": {
+            "expected": 44,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 529
+          },
+          "mixed-2-44-999": {
+            "expected": 44,
+            "first_bad": 1,
+            "payload": false,
+            "trace": false,
+            "writes": 44
+          },
+          "mixed-2-7-18": {
+            "expected": 44,
+            "first_bad": 21,
+            "payload": false,
+            "trace": false,
+            "writes": 44
+          },
+          "mixed-2-7-40": {
+            "expected": 44,
+            "first_bad": 21,
+            "payload": false,
+            "trace": false,
+            "writes": 44
+          },
+          "mixed-2-7-9": {
+            "expected": 44,
+            "first_bad": 1,
+            "payload": false,
+            "trace": false,
+            "writes": 54
+          },
+          "mixed-2-7-999": {
+            "expected": 44,
+            "first_bad": 21,
+            "payload": false,
+            "trace": false,
+            "writes": 44
+          },
+          "mixed-3-19-18": {
+            "expected": 31,
+            "first_bad": 5,
+            "payload": true,
+            "trace": false,
+            "writes": 42
+          },
+          "mixed-3-19-40": {
+            "expected": 31,
+            "first_bad": 5,
+            "payload": true,
+            "trace": false,
+            "writes": 37
+          },
+          "mixed-3-19-9": {
+            "expected": 31,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 101
+          },
+          "mixed-3-19-999": {
+            "expected": 31,
+            "first_bad": 5,
+            "payload": true,
+            "trace": false,
+            "writes": 31
+          },
+          "mixed-3-31-18": {
+            "expected": 31,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 121
+          },
+          "mixed-3-31-40": {
+            "expected": 31,
+            "first_bad": 1,
+            "payload": false,
+            "trace": false,
+            "writes": 46
+          },
+          "mixed-3-31-9": {
+            "expected": 31,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 165
+          },
+          "mixed-3-31-999": {
+            "expected": 31,
+            "first_bad": 1,
+            "payload": false,
+            "trace": false,
+            "writes": 31
+          },
+          "mixed-3-7-18": {
+            "expected": 31,
+            "first_bad": 14,
+            "payload": true,
+            "trace": false,
+            "writes": 32
+          },
+          "mixed-3-7-40": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-3-7-9": {
+            "expected": 31,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 37
+          },
+          "mixed-3-7-999": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-4-19-18": {
+            "expected": 40,
+            "first_bad": 5,
+            "payload": true,
+            "trace": false,
+            "writes": 74
+          },
+          "mixed-4-19-40": {
+            "expected": 40,
+            "first_bad": 26,
+            "payload": true,
+            "trace": false,
+            "writes": 40
+          },
+          "mixed-4-19-9": {
+            "expected": 40,
+            "first_bad": 9,
+            "payload": true,
+            "trace": false,
+            "writes": 135
+          },
+          "mixed-4-19-999": {
+            "expected": 40,
+            "first_bad": 26,
+            "payload": true,
+            "trace": false,
+            "writes": 40
+          },
+          "mixed-4-40-18": {
+            "expected": 40,
+            "first_bad": 4,
+            "payload": true,
+            "trace": false,
+            "writes": 262
+          },
+          "mixed-4-40-40": {
+            "expected": 40,
+            "first_bad": 4,
+            "payload": true,
+            "trace": false,
+            "writes": 40
+          },
+          "mixed-4-40-9": {
+            "expected": 40,
+            "first_bad": 5,
+            "payload": true,
+            "trace": false,
+            "writes": 755
+          },
+          "mixed-4-40-999": {
+            "expected": 40,
+            "first_bad": 4,
+            "payload": true,
+            "trace": false,
+            "writes": 40
+          },
+          "mixed-4-7-18": {
+            "expected": 40,
+            "first_bad": 28,
+            "payload": true,
+            "trace": false,
+            "writes": 42
+          },
+          "mixed-4-7-40": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-4-7-9": {
+            "expected": 40,
+            "first_bad": 7,
+            "payload": true,
+            "trace": false,
+            "writes": 50
+          },
+          "mixed-4-7-999": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-5-19-18": {
+            "expected": 38,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 44
+          },
+          "mixed-5-19-40": {
+            "expected": 38,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 44
+          },
+          "mixed-5-19-9": {
+            "expected": 38,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 155
+          },
+          "mixed-5-19-999": {
+            "expected": 38,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 38
+          },
+          "mixed-5-38-18": {
+            "expected": 38,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 96
+          },
+          "mixed-5-38-40": {
+            "expected": 38,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 65
+          },
+          "mixed-5-38-9": {
+            "expected": 38,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 469
+          },
+          "mixed-5-38-999": {
+            "expected": 38,
+            "first_bad": 2,
+            "payload": false,
+            "trace": false,
+            "writes": 38
+          },
+          "mixed-5-7-18": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-5-7-40": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-5-7-9": {
+            "expected": 38,
+            "first_bad": 3,
+            "payload": true,
+            "trace": false,
+            "writes": 49
+          },
+          "mixed-5-7-999": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-6-19-18": {
+            "expected": 36,
+            "first_bad": 0,
+            "payload": true,
+            "trace": false,
+            "writes": 57
+          },
+          "mixed-6-19-40": {
+            "expected": 36,
+            "first_bad": 0,
+            "payload": true,
+            "trace": false,
+            "writes": 36
+          },
+          "mixed-6-19-9": {
+            "expected": 36,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 97
+          },
+          "mixed-6-19-999": {
+            "expected": 36,
+            "first_bad": 0,
+            "payload": true,
+            "trace": false,
+            "writes": 36
+          },
+          "mixed-6-36-18": {
+            "expected": 36,
+            "first_bad": 0,
+            "payload": true,
+            "trace": false,
+            "writes": 131
+          },
+          "mixed-6-36-40": {
+            "expected": 36,
+            "first_bad": 0,
+            "payload": true,
+            "trace": false,
+            "writes": 36
+          },
+          "mixed-6-36-9": {
+            "expected": 36,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 292
+          },
+          "mixed-6-36-999": {
+            "expected": 36,
+            "first_bad": 0,
+            "payload": true,
+            "trace": false,
+            "writes": 36
+          },
+          "mixed-6-7-18": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-7-40": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-7-9": {
+            "expected": 36,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 40
+          },
+          "mixed-6-7-999": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-7-19-18": {
+            "expected": 70,
+            "first_bad": 14,
+            "payload": true,
+            "trace": false,
+            "writes": 115
+          },
+          "mixed-7-19-40": {
+            "expected": 70,
+            "first_bad": 38,
+            "payload": true,
+            "trace": false,
+            "writes": 78
+          },
+          "mixed-7-19-9": {
+            "expected": 70,
+            "first_bad": 14,
+            "payload": true,
+            "trace": false,
+            "writes": 169
+          },
+          "mixed-7-19-999": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-7-18": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-7-40": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-7-9": {
+            "expected": 70,
+            "first_bad": 14,
+            "payload": true,
+            "trace": false,
+            "writes": 74
+          },
+          "mixed-7-7-999": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-70-18": {
+            "expected": 70,
+            "first_bad": 17,
+            "payload": true,
+            "trace": false,
+            "writes": 981
+          },
+          "mixed-7-70-40": {
+            "expected": 70,
+            "first_bad": 14,
+            "payload": true,
+            "trace": false,
+            "writes": 278
+          },
+          "mixed-7-70-9": {
+            "expected": 70,
+            "first_bad": 14,
+            "payload": true,
+            "trace": false,
+            "writes": 3081
+          },
+          "mixed-7-70-999": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "tiny-3-33": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          },
+          "tiny-3-6": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          },
+          "tiny-3-7": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          },
+          "tiny-3-8": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          },
+          "tiny-6-33": {
+            "expected": 6,
+            "first_bad": 0,
+            "payload": true,
+            "trace": false,
+            "writes": 6
+          },
+          "tiny-6-6": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": false,
+            "writes": 8
+          },
+          "tiny-6-7": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": false,
+            "writes": 8
+          },
+          "tiny-6-8": {
+            "expected": 6,
+            "first_bad": 0,
+            "payload": true,
+            "trace": false,
+            "writes": 6
+          }
+        },
+        "revisions": [
+          {
+            "bad_revisions": [],
+            "batch": 100,
+            "limit": 1078,
+            "payload_ok": true,
+            "rows": 100,
+            "width": 11
+          },
+          {
+            "bad_revisions": [
+              [
+                0,
+                2
+              ],
+              [
+                99,
+                2
+              ]
+            ],
+            "batch": 100,
+            "limit": 1077,
+            "payload_ok": true,
+            "rows": 100,
+            "width": 11
+          },
+          {
+            "bad_revisions": [
+              [
+                0,
+                2
+              ],
+              [
+                99,
+                2
+              ]
+            ],
+            "batch": 100,
+            "limit": 999,
+            "payload_ok": true,
+            "rows": 100,
+            "width": 11
+          },
+          {
+            "bad_revisions": [],
+            "batch": 50,
+            "limit": 999,
+            "payload_ok": true,
+            "rows": 100,
+            "width": 11
+          },
+          {
+            "bad_revisions": [],
+            "batch": 499,
+            "limit": 250000,
+            "payload_ok": true,
+            "rows": 499,
+            "width": 503
+          },
+          {
+            "bad_revisions": [
+              [
+                0,
+                2
+              ],
+              [
+                498,
+                2
+              ]
+            ],
+            "batch": 499,
+            "limit": 250000,
+            "payload_ok": true,
+            "rows": 499,
+            "width": 504
+          },
+          {
+            "bad_revisions": [],
+            "batch": 200,
+            "limit": 250000,
+            "payload_ok": true,
+            "rows": 499,
+            "width": 504
+          }
+        ],
+        "sqlite": "3.46.1"
+      }
+    },
+    "talus-native-original": {
+      "exit": 0,
+      "order": {
+        "integer_affinity": {
+          "bulk": {
+            "final": [
+              [
+                1,
+                3,
+                2
+              ]
+            ],
+            "updates": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                2,
+                2
+              ],
+              [
+                1,
+                3,
+                2
+              ]
+            ]
+          },
+          "sequential": {
+            "final": [
+              [
+                1,
+                3,
+                2
+              ]
+            ],
+            "updates": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                2,
+                2
+              ],
+              [
+                1,
+                3,
+                2
+              ]
+            ]
+          }
+        },
+        "same_key": {
+          "bulk": {
+            "final": [
+              [
+                1,
+                3,
+                2
+              ]
+            ],
+            "updates": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                2,
+                2
+              ],
+              [
+                1,
+                3,
+                2
+              ]
+            ]
+          },
+          "sequential": {
+            "final": [
+              [
+                1,
+                3,
+                2
+              ]
+            ],
+            "updates": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                2,
+                2
+              ],
+              [
+                1,
+                3,
+                2
+              ]
+            ]
+          }
+        }
+      },
+      "sha256": "a0f712fc28b3535135f575ace95c1bc90d0732b8c42bf99cfb3def2175fdd1e2",
+      "writes": {
+        "probes": {
+          "mixed-0-19-18": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-19-40": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-19-9": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-19-999": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-39-18": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-39-40": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-39-9": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-39-999": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-7-18": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-7-40": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-7-9": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-7-999": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-1-19-18": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-19-40": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-19-9": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-19-999": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-7-18": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-7-40": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-7-9": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-7-999": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-71-18": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-71-40": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-71-9": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-71-999": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-2-19-18": {
+            "expected": 44,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 44
+          },
+          "mixed-2-19-40": {
+            "expected": 44,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 44
+          },
+          "mixed-2-19-9": {
+            "expected": 44,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 44
+          },
+          "mixed-2-19-999": {
+            "expected": 44,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 44
+          },
+          "mixed-2-44-18": {
+            "expected": 44,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 44
+          },
+          "mixed-2-44-40": {
+            "expected": 44,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 44
+          },
+          "mixed-2-44-9": {
+            "expected": 44,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 44
+          },
+          "mixed-2-44-999": {
+            "expected": 44,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 44
+          },
+          "mixed-2-7-18": {
+            "expected": 44,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 44
+          },
+          "mixed-2-7-40": {
+            "expected": 44,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 44
+          },
+          "mixed-2-7-9": {
+            "expected": 44,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 44
+          },
+          "mixed-2-7-999": {
+            "expected": 44,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 44
+          },
+          "mixed-3-19-18": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-3-19-40": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-3-19-9": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-3-19-999": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-3-31-18": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-3-31-40": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-3-31-9": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-3-31-999": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-3-7-18": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-3-7-40": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-3-7-9": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-3-7-999": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-4-19-18": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-4-19-40": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-4-19-9": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-4-19-999": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-4-40-18": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-4-40-40": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-4-40-9": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-4-40-999": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-4-7-18": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-4-7-40": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-4-7-9": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-4-7-999": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-5-19-18": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-5-19-40": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-5-19-9": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-5-19-999": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-5-38-18": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-5-38-40": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-5-38-9": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-5-38-999": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-5-7-18": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-5-7-40": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-5-7-9": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-5-7-999": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-6-19-18": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-19-40": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-19-9": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-19-999": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-36-18": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-36-40": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-36-9": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-36-999": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-7-18": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-7-40": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-7-9": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-7-999": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-7-19-18": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-19-40": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-19-9": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-19-999": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-7-18": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-7-40": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-7-9": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-7-999": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-70-18": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-70-40": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-70-9": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-70-999": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "tiny-3-33": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          },
+          "tiny-3-6": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          },
+          "tiny-3-7": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          },
+          "tiny-3-8": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          },
+          "tiny-6-33": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          },
+          "tiny-6-6": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          },
+          "tiny-6-7": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          },
+          "tiny-6-8": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          }
+        },
+        "revisions": [
+          {
+            "bad_revisions": [],
+            "batch": 100,
+            "limit": 1078,
+            "payload_ok": true,
+            "rows": 100,
+            "width": 11
+          },
+          {
+            "bad_revisions": [],
+            "batch": 100,
+            "limit": 1077,
+            "payload_ok": true,
+            "rows": 100,
+            "width": 11
+          },
+          {
+            "bad_revisions": [],
+            "batch": 100,
+            "limit": 999,
+            "payload_ok": true,
+            "rows": 100,
+            "width": 11
+          },
+          {
+            "bad_revisions": [],
+            "batch": 50,
+            "limit": 999,
+            "payload_ok": true,
+            "rows": 100,
+            "width": 11
+          },
+          {
+            "bad_revisions": [],
+            "batch": 499,
+            "limit": 250000,
+            "payload_ok": true,
+            "rows": 499,
+            "width": 503
+          },
+          {
+            "bad_revisions": [],
+            "batch": 499,
+            "limit": 250000,
+            "payload_ok": true,
+            "rows": 499,
+            "width": 504
+          },
+          {
+            "bad_revisions": [],
+            "batch": 200,
+            "limit": 250000,
+            "payload_ok": true,
+            "rows": 499,
+            "width": 504
+          }
+        ],
+        "sqlite": "3.46.1"
+      }
+    },
+    "talus-native-repeat": {
+      "exit": 1,
+      "order": {
+        "integer_affinity": {
+          "bulk": {
+            "final": [
+              [
+                1,
+                2,
+                2
+              ]
+            ],
+            "updates": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                3,
+                0
+              ],
+              [
+                1,
+                2,
+                2
+              ]
+            ]
+          },
+          "sequential": {
+            "final": [
+              [
+                1,
+                3,
+                2
+              ]
+            ],
+            "updates": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                2,
+                2
+              ],
+              [
+                1,
+                3,
+                2
+              ]
+            ]
+          }
+        },
+        "same_key": {
+          "bulk": {
+            "final": [
+              [
+                1,
+                2,
+                2
+              ]
+            ],
+            "updates": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                3,
+                0
+              ],
+              [
+                1,
+                2,
+                2
+              ]
+            ]
+          },
+          "sequential": {
+            "final": [
+              [
+                1,
+                3,
+                2
+              ]
+            ],
+            "updates": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                2,
+                2
+              ],
+              [
+                1,
+                3,
+                2
+              ]
+            ]
+          }
+        }
+      },
+      "sha256": "c071039c155106d999001468e034a73b744022c04e0b6f43469829078ca9228c",
+      "writes": {
+        "probes": {
+          "mixed-0-19-18": {
+            "expected": 39,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 52
+          },
+          "mixed-0-19-40": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-19-9": {
+            "expected": 39,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 66
+          },
+          "mixed-0-19-999": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-39-18": {
+            "expected": 39,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 106
+          },
+          "mixed-0-39-40": {
+            "expected": 39,
+            "first_bad": 10,
+            "payload": true,
+            "trace": false,
+            "writes": 49
+          },
+          "mixed-0-39-9": {
+            "expected": 39,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 134
+          },
+          "mixed-0-39-999": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-7-18": {
+            "expected": 39,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 41
+          },
+          "mixed-0-7-40": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-0-7-9": {
+            "expected": 39,
+            "first_bad": 2,
+            "payload": true,
+            "trace": false,
+            "writes": 45
+          },
+          "mixed-0-7-999": {
+            "expected": 39,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 39
+          },
+          "mixed-1-19-18": {
+            "expected": 71,
+            "first_bad": 4,
+            "payload": true,
+            "trace": false,
+            "writes": 87
+          },
+          "mixed-1-19-40": {
+            "expected": 71,
+            "first_bad": 38,
+            "payload": true,
+            "trace": false,
+            "writes": 79
+          },
+          "mixed-1-19-9": {
+            "expected": 71,
+            "first_bad": 9,
+            "payload": true,
+            "trace": false,
+            "writes": 220
+          },
+          "mixed-1-19-999": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-7-18": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-7-40": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-7-9": {
+            "expected": 71,
+            "first_bad": 7,
+            "payload": true,
+            "trace": false,
+            "writes": 85
+          },
+          "mixed-1-7-999": {
+            "expected": 71,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 71
+          },
+          "mixed-1-71-18": {
+            "expected": 71,
+            "first_bad": 4,
+            "payload": true,
+            "trace": false,
+            "writes": 752
+          },
+          "mixed-1-71-40": {
+            "expected": 71,
+            "first_bad": 17,
+            "payload": true,
+            "trace": false,
+            "writes": 259
+          },
+          "mixed-1-71-9": {
+            "expected": 71,
+            "first_bad": 8,
+            "payload": true,
+            "trace": false,
+            "writes": 3085
+          },
+          "mixed-1-71-999": {
+            "expected": 71,
+            "first_bad": 30,
+            "payload": false,
+            "trace": false,
+            "writes": 71
+          },
+          "mixed-2-19-18": {
+            "expected": 44,
+            "first_bad": 1,
+            "payload": false,
+            "trace": false,
+            "writes": 66
+          },
+          "mixed-2-19-40": {
+            "expected": 44,
+            "first_bad": 22,
+            "payload": false,
+            "trace": false,
+            "writes": 44
+          },
+          "mixed-2-19-9": {
+            "expected": 44,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 159
+          },
+          "mixed-2-19-999": {
+            "expected": 44,
+            "first_bad": 22,
+            "payload": false,
+            "trace": false,
+            "writes": 44
+          },
+          "mixed-2-44-18": {
+            "expected": 44,
+            "first_bad": 1,
+            "payload": false,
+            "trace": false,
+            "writes": 81
+          },
+          "mixed-2-44-40": {
+            "expected": 44,
+            "first_bad": 1,
+            "payload": false,
+            "trace": false,
+            "writes": 62
+          },
+          "mixed-2-44-9": {
+            "expected": 44,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 529
+          },
+          "mixed-2-44-999": {
+            "expected": 44,
+            "first_bad": 14,
+            "payload": false,
+            "trace": false,
+            "writes": 44
+          },
+          "mixed-2-7-18": {
+            "expected": 44,
+            "first_bad": 22,
+            "payload": false,
+            "trace": false,
+            "writes": 44
+          },
+          "mixed-2-7-40": {
+            "expected": 44,
+            "first_bad": 22,
+            "payload": false,
+            "trace": false,
+            "writes": 44
+          },
+          "mixed-2-7-9": {
+            "expected": 44,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 54
+          },
+          "mixed-2-7-999": {
+            "expected": 44,
+            "first_bad": 22,
+            "payload": false,
+            "trace": false,
+            "writes": 44
+          },
+          "mixed-3-19-18": {
+            "expected": 31,
+            "first_bad": 5,
+            "payload": false,
+            "trace": false,
+            "writes": 42
+          },
+          "mixed-3-19-40": {
+            "expected": 31,
+            "first_bad": 5,
+            "payload": false,
+            "trace": false,
+            "writes": 37
+          },
+          "mixed-3-19-9": {
+            "expected": 31,
+            "first_bad": 1,
+            "payload": false,
+            "trace": false,
+            "writes": 101
+          },
+          "mixed-3-19-999": {
+            "expected": 31,
+            "first_bad": 13,
+            "payload": false,
+            "trace": false,
+            "writes": 31
+          },
+          "mixed-3-31-18": {
+            "expected": 31,
+            "first_bad": 1,
+            "payload": false,
+            "trace": false,
+            "writes": 121
+          },
+          "mixed-3-31-40": {
+            "expected": 31,
+            "first_bad": 5,
+            "payload": false,
+            "trace": false,
+            "writes": 46
+          },
+          "mixed-3-31-9": {
+            "expected": 31,
+            "first_bad": 1,
+            "payload": false,
+            "trace": false,
+            "writes": 165
+          },
+          "mixed-3-31-999": {
+            "expected": 31,
+            "first_bad": 5,
+            "payload": false,
+            "trace": false,
+            "writes": 31
+          },
+          "mixed-3-7-18": {
+            "expected": 31,
+            "first_bad": 14,
+            "payload": true,
+            "trace": false,
+            "writes": 32
+          },
+          "mixed-3-7-40": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-3-7-9": {
+            "expected": 31,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 37
+          },
+          "mixed-3-7-999": {
+            "expected": 31,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 31
+          },
+          "mixed-4-19-18": {
+            "expected": 40,
+            "first_bad": 5,
+            "payload": true,
+            "trace": false,
+            "writes": 74
+          },
+          "mixed-4-19-40": {
+            "expected": 40,
+            "first_bad": 27,
+            "payload": true,
+            "trace": false,
+            "writes": 40
+          },
+          "mixed-4-19-9": {
+            "expected": 40,
+            "first_bad": 9,
+            "payload": true,
+            "trace": false,
+            "writes": 135
+          },
+          "mixed-4-19-999": {
+            "expected": 40,
+            "first_bad": 27,
+            "payload": true,
+            "trace": false,
+            "writes": 40
+          },
+          "mixed-4-40-18": {
+            "expected": 40,
+            "first_bad": 5,
+            "payload": true,
+            "trace": false,
+            "writes": 262
+          },
+          "mixed-4-40-40": {
+            "expected": 40,
+            "first_bad": 5,
+            "payload": false,
+            "trace": false,
+            "writes": 40
+          },
+          "mixed-4-40-9": {
+            "expected": 40,
+            "first_bad": 5,
+            "payload": true,
+            "trace": false,
+            "writes": 755
+          },
+          "mixed-4-40-999": {
+            "expected": 40,
+            "first_bad": 5,
+            "payload": false,
+            "trace": false,
+            "writes": 40
+          },
+          "mixed-4-7-18": {
+            "expected": 40,
+            "first_bad": 28,
+            "payload": true,
+            "trace": false,
+            "writes": 42
+          },
+          "mixed-4-7-40": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-4-7-9": {
+            "expected": 40,
+            "first_bad": 7,
+            "payload": true,
+            "trace": false,
+            "writes": 50
+          },
+          "mixed-4-7-999": {
+            "expected": 40,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 40
+          },
+          "mixed-5-19-18": {
+            "expected": 38,
+            "first_bad": 3,
+            "payload": true,
+            "trace": false,
+            "writes": 44
+          },
+          "mixed-5-19-40": {
+            "expected": 38,
+            "first_bad": 3,
+            "payload": true,
+            "trace": false,
+            "writes": 44
+          },
+          "mixed-5-19-9": {
+            "expected": 38,
+            "first_bad": 3,
+            "payload": true,
+            "trace": false,
+            "writes": 155
+          },
+          "mixed-5-19-999": {
+            "expected": 38,
+            "first_bad": 3,
+            "payload": true,
+            "trace": false,
+            "writes": 38
+          },
+          "mixed-5-38-18": {
+            "expected": 38,
+            "first_bad": 3,
+            "payload": true,
+            "trace": false,
+            "writes": 96
+          },
+          "mixed-5-38-40": {
+            "expected": 38,
+            "first_bad": 3,
+            "payload": false,
+            "trace": false,
+            "writes": 65
+          },
+          "mixed-5-38-9": {
+            "expected": 38,
+            "first_bad": 3,
+            "payload": true,
+            "trace": false,
+            "writes": 469
+          },
+          "mixed-5-38-999": {
+            "expected": 38,
+            "first_bad": 3,
+            "payload": false,
+            "trace": false,
+            "writes": 38
+          },
+          "mixed-5-7-18": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-5-7-40": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-5-7-9": {
+            "expected": 38,
+            "first_bad": 3,
+            "payload": true,
+            "trace": false,
+            "writes": 49
+          },
+          "mixed-5-7-999": {
+            "expected": 38,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 38
+          },
+          "mixed-6-19-18": {
+            "expected": 36,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 57
+          },
+          "mixed-6-19-40": {
+            "expected": 36,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 36
+          },
+          "mixed-6-19-9": {
+            "expected": 36,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 97
+          },
+          "mixed-6-19-999": {
+            "expected": 36,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 36
+          },
+          "mixed-6-36-18": {
+            "expected": 36,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 131
+          },
+          "mixed-6-36-40": {
+            "expected": 36,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 36
+          },
+          "mixed-6-36-9": {
+            "expected": 36,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 292
+          },
+          "mixed-6-36-999": {
+            "expected": 36,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 36
+          },
+          "mixed-6-7-18": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-7-40": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-6-7-9": {
+            "expected": 36,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 40
+          },
+          "mixed-6-7-999": {
+            "expected": 36,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 36
+          },
+          "mixed-7-19-18": {
+            "expected": 70,
+            "first_bad": 14,
+            "payload": true,
+            "trace": false,
+            "writes": 115
+          },
+          "mixed-7-19-40": {
+            "expected": 70,
+            "first_bad": 38,
+            "payload": true,
+            "trace": false,
+            "writes": 78
+          },
+          "mixed-7-19-9": {
+            "expected": 70,
+            "first_bad": 14,
+            "payload": true,
+            "trace": false,
+            "writes": 169
+          },
+          "mixed-7-19-999": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-7-18": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-7-40": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-7-9": {
+            "expected": 70,
+            "first_bad": 14,
+            "payload": true,
+            "trace": false,
+            "writes": 74
+          },
+          "mixed-7-7-999": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "mixed-7-70-18": {
+            "expected": 70,
+            "first_bad": 17,
+            "payload": true,
+            "trace": false,
+            "writes": 981
+          },
+          "mixed-7-70-40": {
+            "expected": 70,
+            "first_bad": 14,
+            "payload": true,
+            "trace": false,
+            "writes": 278
+          },
+          "mixed-7-70-9": {
+            "expected": 70,
+            "first_bad": 14,
+            "payload": true,
+            "trace": false,
+            "writes": 3081
+          },
+          "mixed-7-70-999": {
+            "expected": 70,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 70
+          },
+          "tiny-3-33": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          },
+          "tiny-3-6": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          },
+          "tiny-3-7": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          },
+          "tiny-3-8": {
+            "expected": 6,
+            "first_bad": null,
+            "payload": true,
+            "trace": true,
+            "writes": 6
+          },
+          "tiny-6-33": {
+            "expected": 6,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 6
+          },
+          "tiny-6-6": {
+            "expected": 6,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 8
+          },
+          "tiny-6-7": {
+            "expected": 6,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 8
+          },
+          "tiny-6-8": {
+            "expected": 6,
+            "first_bad": 1,
+            "payload": true,
+            "trace": false,
+            "writes": 6
+          }
+        },
+        "revisions": [
+          {
+            "bad_revisions": [],
+            "batch": 100,
+            "limit": 1078,
+            "payload_ok": true,
+            "rows": 100,
+            "width": 11
+          },
+          {
+            "bad_revisions": [
+              [
+                0,
+                2
+              ],
+              [
+                99,
+                2
+              ]
+            ],
+            "batch": 100,
+            "limit": 1077,
+            "payload_ok": true,
+            "rows": 100,
+            "width": 11
+          },
+          {
+            "bad_revisions": [
+              [
+                0,
+                2
+              ],
+              [
+                99,
+                2
+              ]
+            ],
+            "batch": 100,
+            "limit": 999,
+            "payload_ok": true,
+            "rows": 100,
+            "width": 11
+          },
+          {
+            "bad_revisions": [],
+            "batch": 50,
+            "limit": 999,
+            "payload_ok": true,
+            "rows": 100,
+            "width": 11
+          },
+          {
+            "bad_revisions": [],
+            "batch": 499,
+            "limit": 250000,
+            "payload_ok": true,
+            "rows": 499,
+            "width": 503
+          },
+          {
+            "bad_revisions": [
+              [
+                0,
+                2
+              ],
+              [
+                498,
+                2
+              ]
+            ],
+            "batch": 499,
+            "limit": 250000,
+            "payload_ok": true,
+            "rows": 499,
+            "width": 504
+          },
+          {
+            "bad_revisions": [],
+            "batch": 200,
+            "limit": 250000,
+            "payload_ok": true,
+            "rows": 499,
+            "width": 504
+          }
+        ],
+        "sqlite": "3.46.1"
+      }
+    }
+  }
+}

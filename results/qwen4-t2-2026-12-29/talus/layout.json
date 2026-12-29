@@ -1,0 +1,44 @@
+{
+  "revised": {
+    "mixer_ranks": [
+      32
+    ],
+    "nonzero_lora_output_matrices": 56,
+    "nonzero_mixer_outputs_by_layer": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "sha256": "f950b67f8393ce57b9ab2fe603c066ea620c0ddaffecea777f5dd859f7dd4a72",
+    "stored_lora_output_matrices": 56,
+    "workspace_entry_rank": null
+  },
+  "titus": {
+    "mixer_ranks": [
+      128
+    ],
+    "nonzero_lora_output_matrices": 0,
+    "nonzero_mixer_outputs_by_layer": [
+      15,
+      19,
+      23,
+      27
+    ],
+    "sha256": "cd1328a223cf9e8b30da5f44c8b051d909de5a1e7e6abf6f1cc3fb963c968494",
+    "stored_lora_output_matrices": 202,
+    "workspace_entry_rank": 128
+  }
+}

@@ -117,4 +117,6 @@ Two calls on high ran through the same 1,382-token passage repeatedly until the 
 
 [High versus low, with the time limits and recorded calls](../results/qwen4-t2-2026-12-29/high/)
 
+**[How did Talus + Titus do on those same checks?](../results/qwen4-t2-2026-12-29/talus/)** We regraded the December patches. The first matched low on all 104 cases. The repeat matched high, including the same 22 wrong final values. Both Talus sessions finished in about 22 minutes. We traced 15 minutes of the 23-minute delay to our first edit to extra output tokens.
+
 [Data dictionary and offline checks](../results/qwen4-t2-2026-12-29/) · [Hardware and training](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/qwen4-t2-2026-12-29)
