@@ -14,6 +14,7 @@ python3 -ISB results/qwen4-t2-2026-12-29/action/verify.py
 python3 -ISB results/qwen4-t2-2026-12-29/retry/verify.py
 python3 -ISB results/qwen4-t2-2026-12-29/high/verify.py
 python3 -ISB results/qwen4-t2-2026-12-29/talus/verify.py
+python3 -ISB results/qwen4-t2-2026-12-29/mixers/verify.py
 python3 -ISB scripts/count_tandems.py --self-test
 python3 -ISB scripts/qwen4_copy_figure.py | cmp - docs/qwen4-copies.svg
 ```

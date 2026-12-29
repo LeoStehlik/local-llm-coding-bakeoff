@@ -1,0 +1,120 @@
+{
+  "inputs": {
+    "2": {
+      "request": "fc4f0eb5868b91252eb5c039aaaf7585b6538a913878c0a52c2cd054d9425be2",
+      "tokens": "785c7461a65a072b4ab9b7fc96e43c886d4145b5ce607203d04e51fb7cbbc30e",
+      "n": 6467
+    },
+    "3": {
+      "request": "c8e9b98fe3a1e6f9930c8f1f36549f7690aac7f867950434fdf0eec5ecfe72f8",
+      "tokens": "2a323d2fa30f8371e64ea3953f6d9c82b2981f55215f0c85306030b7c11d4a84",
+      "n": 7682
+    },
+    "4": {
+      "request": "cd0354497899dff98547ed726dd1c0d04a7341b49acc33a9b03e00c958120fc8",
+      "tokens": "2753e2accd4c5e7463c4173e3303f1aa28d056b101b5f3851565263aedbe13f8",
+      "n": 8417
+    },
+    "27": {
+      "request": "db6105b97c155f73eb98594c7f972e674c539f858ff6a6e7178d6cf9061446dc",
+      "tokens": "baedac7ba9397fc37c7144ff1b3a78488aced5a4b8b240c8cb8b8d7a6489d473",
+      "n": 70542,
+      "reason_ids": "3e655f6293d44321062789f5474992781753ee8fafa4284772ef5ef92430a781",
+      "period": 1382,
+      "first": 17055,
+      "second": 18437,
+      "repeated_until": 24576
+    },
+    "28": {
+      "request": "fb0829b02371e609133c46da597496d7f46cc6e841044e96b4584dd108c2cc15",
+      "tokens": "e767a50b6169de5395038740cff5739ece65556d8445046f5564a00a22ab77d3",
+      "n": 95803
+    },
+    "29": {
+      "request": "b14837a757752a83467fdaca507838064c188f603b1eb2a14d60856dc9a41062",
+      "tokens": "bd9763abad7f03bcb5584f324ee3b3aca2edda0e9097d28580a70c087d91ed13",
+      "n": 97464
+    },
+    "30": {
+      "request": "87fa7a5ce0f6e0bb59a564f87fd52834803e9d8df733d640a40a8359ddfbf357",
+      "tokens": "fea0a9f5cbe48abcf8328748da0ac28b4733ef3350c64cd7298936c07efb2233",
+      "n": 97831,
+      "reason_ids": "02c56e4d2abe66c5c2014d8e1560474da14b0e979702ec4efaf3480b9fbf7273",
+      "period": 1382,
+      "first": 2144,
+      "second": 3526,
+      "repeated_until": 23954
+    }
+  },
+  "arms": {
+    "full": {
+      "mixers": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "lora": 56,
+      "sha256": "f950b67f8393ce57b9ab2fe603c066ea620c0ddaffecea777f5dd859f7dd4a72",
+      "b_zeroed": 0
+    },
+    "sparse": {
+      "mixers": [
+        15,
+        19,
+        23,
+        27
+      ],
+      "lora": 56,
+      "sha256": "998586c046572200c0e369f6e3a1152301b0d4c6285a11074dac95a29140fbff",
+      "b_zeroed": 12
+    },
+    "mix": {
+      "mixers": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "lora": 0,
+      "sha256": "1df8d9564bf7e5244803fab5529fa4c6dff5f3c3e087c736d7bfff72f0b0764f",
+      "b_zeroed": 56
+    },
+    "sparse_mix": {
+      "mixers": [
+        15,
+        19,
+        23,
+        27
+      ],
+      "lora": 0,
+      "sha256": "9d48d08a3fcfcc06d507d014910a9c875a5edbcbeed3e147dfb8550cbf813495",
+      "b_zeroed": 68
+    }
+  },
+  "worker": "ff1c55aefe5ce0e706a1459f29dc535f5513c470da4adea59b25bed27a4d1139"
+}

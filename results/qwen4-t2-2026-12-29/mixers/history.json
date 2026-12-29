@@ -1,0 +1,231 @@
+{
+  "design": {
+    "all": {
+      "earlier_removed": 7521,
+      "period_removed": 0,
+      "prefix": 92390,
+      "prior_complete_periods": 5,
+      "sha256": "533dd7ade842e0ae71bcd770c1538402107e87406c331014c67ed7e4e8fc1f46"
+    },
+    "none": {
+      "earlier_removed": 0,
+      "period_removed": 7521,
+      "prefix": 92390,
+      "prior_complete_periods": 0,
+      "sha256": "fd2e8681d654e49937254a4eaf9c6dd9d25734c7ba12c378bf7d6369c0b950a9"
+    },
+    "one": {
+      "earlier_removed": 1382,
+      "period_removed": 6139,
+      "prefix": 92390,
+      "prior_complete_periods": 1,
+      "sha256": "8e2d0988724c4bfa1c1716703fad0dd9364416af8f03001c750e39ae6f97b853"
+    }
+  },
+  "results": [
+    {
+      "close_offset": null,
+      "closed": false,
+      "echoes": [
+        [
+          64,
+          384
+        ]
+      ],
+      "edit_applies": false,
+      "edit_same": false,
+      "edit_same_ast": false,
+      "ended": false,
+      "fragment_digest": "f59d022ebe14997857d8335e1a04cc9464cf77ad14acd12f60e2acf869b51578",
+      "from_prefix": 320,
+      "generated": 384,
+      "kinds": [],
+      "lead_match": 167,
+      "markers": 0,
+      "matched64": 320,
+      "name": "all",
+      "reused": 68890,
+      "schema_valid": false,
+      "seed": 1,
+      "segments": [
+        [
+          64,
+          384
+        ]
+      ],
+      "sha256": "c8041dbf7f39101ad66a8f169a50dd2fb37926cf1aee52211fa6b5200598f304",
+      "starts": 0,
+      "targets_file": null
+    },
+    {
+      "close_offset": null,
+      "closed": false,
+      "echoes": [
+        [
+          64,
+          384
+        ]
+      ],
+      "edit_applies": false,
+      "edit_same": false,
+      "edit_same_ast": false,
+      "ended": false,
+      "fragment_digest": "f59d022ebe14997857d8335e1a04cc9464cf77ad14acd12f60e2acf869b51578",
+      "from_prefix": 320,
+      "generated": 384,
+      "kinds": [],
+      "lead_match": 384,
+      "markers": 0,
+      "matched64": 320,
+      "name": "all",
+      "reused": 90306,
+      "schema_valid": false,
+      "seed": 2,
+      "segments": [
+        [
+          64,
+          384
+        ]
+      ],
+      "sha256": "e074667f9ed193b56c2a70ea41135ec04c48005827f84a3c754a4095bc787c49",
+      "starts": 0,
+      "targets_file": null
+    },
+    {
+      "close_offset": null,
+      "closed": false,
+      "echoes": [
+        [
+          64,
+          155
+        ]
+      ],
+      "edit_applies": false,
+      "edit_same": false,
+      "edit_same_ast": false,
+      "ended": false,
+      "fragment_digest": "f59d022ebe14997857d8335e1a04cc9464cf77ad14acd12f60e2acf869b51578",
+      "from_prefix": 91,
+      "generated": 384,
+      "kinds": [],
+      "lead_match": 155,
+      "markers": 0,
+      "matched64": 91,
+      "name": "one",
+      "reused": 68890,
+      "schema_valid": false,
+      "seed": 1,
+      "segments": [
+        [
+          64,
+          155
+        ]
+      ],
+      "sha256": "5ad3acf9a34719c5046879cb22948335aa9ce66b8e385a1ca61f3d69b260f2ca",
+      "starts": 0,
+      "targets_file": null
+    },
+    {
+      "close_offset": null,
+      "closed": false,
+      "echoes": [
+        [
+          64,
+          155
+        ]
+      ],
+      "edit_applies": false,
+      "edit_same": false,
+      "edit_same_ast": false,
+      "ended": false,
+      "fragment_digest": "f59d022ebe14997857d8335e1a04cc9464cf77ad14acd12f60e2acf869b51578",
+      "from_prefix": 91,
+      "generated": 384,
+      "kinds": [],
+      "lead_match": 155,
+      "markers": 0,
+      "matched64": 91,
+      "name": "one",
+      "reused": 90306,
+      "schema_valid": false,
+      "seed": 2,
+      "segments": [
+        [
+          64,
+          155
+        ]
+      ],
+      "sha256": "5ad3acf9a34719c5046879cb22948335aa9ce66b8e385a1ca61f3d69b260f2ca",
+      "starts": 0,
+      "targets_file": null
+    },
+    {
+      "close_offset": null,
+      "closed": false,
+      "echoes": [
+        [
+          64,
+          155
+        ]
+      ],
+      "edit_applies": false,
+      "edit_same": false,
+      "edit_same_ast": false,
+      "ended": false,
+      "fragment_digest": "f59d022ebe14997857d8335e1a04cc9464cf77ad14acd12f60e2acf869b51578",
+      "from_prefix": 91,
+      "generated": 384,
+      "kinds": [],
+      "lead_match": 155,
+      "markers": 0,
+      "matched64": 91,
+      "name": "none",
+      "reused": 68890,
+      "schema_valid": false,
+      "seed": 1,
+      "segments": [
+        [
+          64,
+          155
+        ]
+      ],
+      "sha256": "5ad3acf9a34719c5046879cb22948335aa9ce66b8e385a1ca61f3d69b260f2ca",
+      "starts": 0,
+      "targets_file": null
+    },
+    {
+      "close_offset": null,
+      "closed": false,
+      "echoes": [
+        [
+          64,
+          155
+        ]
+      ],
+      "edit_applies": false,
+      "edit_same": false,
+      "edit_same_ast": false,
+      "ended": false,
+      "fragment_digest": "f59d022ebe14997857d8335e1a04cc9464cf77ad14acd12f60e2acf869b51578",
+      "from_prefix": 91,
+      "generated": 384,
+      "kinds": [],
+      "lead_match": 155,
+      "markers": 0,
+      "matched64": 91,
+      "name": "none",
+      "reused": 90306,
+      "schema_valid": false,
+      "seed": 2,
+      "segments": [
+        [
+          64,
+          155
+        ]
+      ],
+      "sha256": "5ad3acf9a34719c5046879cb22948335aa9ce66b8e385a1ca61f3d69b260f2ca",
+      "starts": 0,
+      "targets_file": null
+    }
+  ]
+}

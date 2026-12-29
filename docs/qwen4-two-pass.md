@@ -119,4 +119,10 @@ Two calls on high ran through the same 1,382-token passage repeatedly until the 
 
 **[How did Talus + Titus do on those same checks?](../results/qwen4-t2-2026-12-29/talus/)** We regraded the December patches. The first matched low on all 104 cases. The repeat matched high, including the same 22 wrong final values. Both Talus sessions finished in about 22 minutes. We traced 15 minutes of the 23-minute delay to our first edit to extra output tokens.
 
+## Did fewer mixers help?
+
+We kept four of the sixteen mixers at the same layers as Titus and separately disabled all 56 layer updates. Removing twelve mixers with the updates on changed the number of copied positions from 1,848 to 1,851 across the same eight short continuations. All four sidecars and stock single pass reproduced the later failure’s next 384 tokens on every tested branch. That input already contained five full copies.
+
+In the [matched replays](../results/qwen4-t2-2026-12-29/mixers/), retaining just one prior copy cut matching positions from 320 to 91 at the same prompt length. Neither seed reached a tool call in that window. This identifies a sensitivity to the supplied history. We still use single pass.
+
 [Data dictionary and offline checks](../results/qwen4-t2-2026-12-29/) · [Hardware and training](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/qwen4-t2-2026-12-29)

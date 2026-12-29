@@ -1,0 +1,138 @@
+[
+  {
+    "arm": "full",
+    "baseline": "07bf002b2dccea1da8675fadbbace1303460dbab637df5eaedef0be834525b5d",
+    "cap": 1024,
+    "case": "27-repeat-1",
+    "common": 384,
+    "digest": "02dbe4b142054ac76a20024ca1224b4e4a1f46eae386f6df47bb76b77594ed12",
+    "edit_applies": null,
+    "eos": false,
+    "exact": true,
+    "kinds": [],
+    "longer": {
+      "arm": "full",
+      "baseline": "02dbe4b142054ac76a20024ca1224b4e4a1f46eae386f6df47bb76b77594ed12",
+      "cap": 4096,
+      "case": "27-repeat-1",
+      "common": 1024,
+      "digest": "bd747dc551a547538f31c0cdfb68920502e80cf7511d9d42c6ad29f05dab2082",
+      "edit_applies": true,
+      "eos": true,
+      "exact": true,
+      "file_digest": "4886e8c0ff577ed775307ead4ec58d751753c9c6fb45a98d1aa7e6011b4878b9",
+      "kinds": [
+        "edit"
+      ],
+      "path_exists": true,
+      "syntax_digest": "95d438da5314d8c81c3aece88df2042f76786771f16645e5c7a2260258686ac9",
+      "total": 2087,
+      "valid": true
+    },
+    "path_exists": null,
+    "total": 1024,
+    "valid": false
+  },
+  {
+    "arm": "full",
+    "baseline": "72170a16f35be70e554aec7a43162fc795572f7e142f48e44089935943764374",
+    "cap": 1024,
+    "case": "27-repeat-2",
+    "common": 384,
+    "digest": "46536303aa7ad36c58efe2d5f6877c7b856ed14bd367fbfa228d4a51bf8f44b8",
+    "edit_applies": null,
+    "eos": false,
+    "exact": true,
+    "kinds": [],
+    "longer": {
+      "arm": "full",
+      "baseline": "46536303aa7ad36c58efe2d5f6877c7b856ed14bd367fbfa228d4a51bf8f44b8",
+      "cap": 4096,
+      "case": "27-repeat-2",
+      "common": 1024,
+      "digest": "a8139b3c9eada646e507cbf104da6145e724b7c88b0a49d65d66321388eb6c3e",
+      "edit_applies": true,
+      "eos": true,
+      "exact": true,
+      "file_digest": "5bfcb64204e8cfa377749e2a7860e00eea65550ed7269e7ea6bac516deca0059",
+      "kinds": [
+        "edit"
+      ],
+      "path_exists": true,
+      "syntax_digest": "3550b8401ee00ebedeb80f38e046adfb808cc15490730762c17a71ba4e0213dc",
+      "total": 2036,
+      "valid": true
+    },
+    "path_exists": null,
+    "total": 1024,
+    "valid": false
+  },
+  {
+    "arm": "mix",
+    "baseline": "07bf002b2dccea1da8675fadbbace1303460dbab637df5eaedef0be834525b5d",
+    "cap": 1024,
+    "case": "27-repeat-1",
+    "common": 384,
+    "digest": "02dbe4b142054ac76a20024ca1224b4e4a1f46eae386f6df47bb76b77594ed12",
+    "edit_applies": null,
+    "eos": false,
+    "exact": true,
+    "kinds": [],
+    "longer": {
+      "arm": "mix",
+      "baseline": "02dbe4b142054ac76a20024ca1224b4e4a1f46eae386f6df47bb76b77594ed12",
+      "cap": 4096,
+      "case": "27-repeat-1",
+      "common": 1024,
+      "digest": "d01805e96ce9234cd1e9c0116a82937175483e77db2b077ab34d04b6504b6e11",
+      "edit_applies": true,
+      "eos": true,
+      "exact": true,
+      "file_digest": "15782ed04315a2af6705f71048dd7987e8c562a64a14e34694d03017a3de6136",
+      "kinds": [
+        "edit"
+      ],
+      "path_exists": true,
+      "syntax_digest": "b83b9aa3ae422569d68d3158b000921177bfa6e6932a63589c5b2c02332aecc3",
+      "total": 2212,
+      "valid": true
+    },
+    "path_exists": null,
+    "total": 1024,
+    "valid": false
+  },
+  {
+    "arm": "mix",
+    "baseline": "72170a16f35be70e554aec7a43162fc795572f7e142f48e44089935943764374",
+    "cap": 1024,
+    "case": "27-repeat-2",
+    "common": 384,
+    "digest": "366664bad1f3da418e50fc3b7bdb08d78a9be19b3e20c9cd58c5b1edddbf62be",
+    "edit_applies": null,
+    "eos": false,
+    "exact": true,
+    "kinds": [],
+    "longer": {
+      "arm": "mix",
+      "baseline": "366664bad1f3da418e50fc3b7bdb08d78a9be19b3e20c9cd58c5b1edddbf62be",
+      "cap": 4096,
+      "case": "27-repeat-2",
+      "common": 1024,
+      "digest": "0a86a360fffb6c481ba118ddc51231efb40f317feda5575b31ee74d77f509f36",
+      "edit_applies": true,
+      "eos": true,
+      "exact": true,
+      "file_digest": "77a7c15cc8d8adbd9b72a6d581d0c6b8992222f3d016b1cc08aab3b12018852e",
+      "kinds": [
+        "edit"
+      ],
+      "path_exists": true,
+      "syntax_digest": "84674d90a7791a58d3b9ca63bc1a1e7cbe575a50134241219376b101a8d21348",
+      "total": 2111,
+      "valid": true
+    },
+    "path_exists": null,
+    "total": 1024,
+    "valid": false
+  }
+]
