@@ -97,8 +97,16 @@ We gave the new adapter one fresh job at low effort. An SRT subtitle exporter ro
 
 The first source change appeared after **54 seconds**. Handover took **1m55s** and 1,575 generated task tokens, including 357 reasoning tokens reported by the API. All 470 export cases and all 298 independent checks passed. All three new regression tests failed on the starter code and passed on the patch.
 
-This shows the adapter can act on a long tool result. The longest saved reasoning segment contained only 102 tokens. Our detector needs at least 128 to flag a repeat. We have no evidence here about how the new adapter would handle another 25-minute SQLite session. We kept single pass in daily use.
+This shows the adapter can act on a long tool result. The longest saved reasoning segment contained only 102 tokens. Our detector needs at least 128 to flag a repeat. We then put it back on the exact SQLite job that had failed.
 
 [Caption task, grader, counters and offline check](../results/qwen4-t2-2026-12-29/action/)
+
+## Back to the original SQLite ticket
+
+We started from a clean checkout, verified the first coding request matched byte for byte and gave the revised two-pass adapter the same 25 minutes. The first edit appeared at **9m28s**. OpenCode finished in **18m26s**. The worker generated **21,464** task tokens, down from 42,439 on the timed-out attempt. We found no consecutive exact copies of 64 tokens or more in any of the 16 eligible reasoning segments.
+
+The patch passed 13/14 acceptance checks, 157/157 regressions and 104/104 write-order cases. The legacy SQLite path tried to read a generated key from the original input. All 17 tests the model wrote passed on the patch. None caught that mistake.
+
+[See the paired results, token accounting and failure](../results/qwen4-t2-2026-12-29/retry/). Single pass remains the daily profile.
 
 [Data dictionary and offline checks](../results/qwen4-t2-2026-12-29/) · [Hardware and training](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/qwen4-t2-2026-12-29)

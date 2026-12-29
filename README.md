@@ -6,7 +6,7 @@ On [two SQLite tickets](docs/time-to-handoff.md), three builds scored **27/29** 
 
 **29 December · [Qwen4 spent 31,557 tokens copying itself](docs/qwen4-two-pass.md).** Our two-pass adapter got 12/14 on short programming tasks. It took 57m54s to make one edit in WrenLore. Even on low, it wrote the same passage nine times in a row on SQLite. We replayed the saved decisions to find out which learned weights made the biggest difference.
 
-**Follow-up · [When should a coding agent stop thinking and edit?](results/qwen4-t2-2026-12-29/action/)** After 72 more updates, Qwen4 read 470 export cases, fixed the timestamp formatter and wrote three tests that caught the original bugs. That took 1m55s on one new ticket. We did not repeat the SQLite job.
+**Follow-up · [When should a coding agent stop thinking and edit?](results/qwen4-t2-2026-12-29/action/)** After 72 more updates, Qwen4 read 470 export cases, fixed the timestamp formatter and wrote three tests that caught the original bugs. That took 1m55s on one new ticket. Then we ran [the original SQLite ticket](results/qwen4-t2-2026-12-29/retry/) again. The agent finished in 18m26s with 49.4% fewer generated tokens than the timed-out run. One acceptance check still failed.
 
 | What do you want to check? | Where to start |
 | --- | --- |

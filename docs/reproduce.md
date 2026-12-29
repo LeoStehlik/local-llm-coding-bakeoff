@@ -11,6 +11,7 @@ sha256sum --strict --quiet -c SHA256SUMS
 python3 -ISB scripts/verify_qwen4_t2.py
 python3 -ISB results/qwen4-t2-2026-12-29/repetition/verify.py
 python3 -ISB results/qwen4-t2-2026-12-29/action/verify.py
+python3 -ISB results/qwen4-t2-2026-12-29/retry/verify.py
 python3 -ISB scripts/count_tandems.py --self-test
 python3 -ISB scripts/qwen4_copy_figure.py | cmp - docs/qwen4-copies.svg
 ```
