@@ -8,6 +8,8 @@ On [two SQLite tickets](docs/time-to-handoff.md), three builds scored **27/29** 
 
 **Follow-up · [When should a coding agent stop thinking and edit?](results/qwen4-t2-2026-12-29/action/)** After 72 more updates, Qwen4 read 470 export cases, fixed the timestamp formatter and wrote three tests that caught the original bugs. That took 1m55s on one new ticket. Then we ran [the original SQLite ticket](results/qwen4-t2-2026-12-29/retry/) again. The agent finished in 18m26s with 49.4% fewer generated tokens than the timed-out run. One acceptance check still failed.
 
+**[Low and high on the same adapter](results/qwen4-t2-2026-12-29/high/)** On high, Qwen4 passed all 14 SQLite checks and wrote the wrong final values in 22 of 104 extra cases. We stopped it at one hour. It generated 91,904 task tokens, 4.28 times as many as low.
+
 | What do you want to check? | Where to start |
 | --- | --- |
 | Can two passes help on short tasks and still fail in OpenCode? | [Picker, SQLite and exact copying](docs/qwen4-two-pass.md) · [Offline checks](results/qwen4-t2-2026-12-29/) |

@@ -109,4 +109,12 @@ The patch passed 13/14 acceptance checks, 157/157 regressions and 104/104 write-
 
 [See the paired results, token accounting and failure](../results/qwen4-t2-2026-12-29/retry/). Single pass remains the daily profile.
 
+## What happened on high?
+
+On the same revised adapter the first edit took 35m33s. At 45 minutes the code still scored 1/14. By the one-hour cutoff it scored 14/14 and 157/157. There was no handover. When we supplied three updates to the same row, the implementation wrote them in the order 1, 3, 2. That changed the final value. Only 28/104 write traces matched. Low matched all 104.
+
+Two calls on high ran through the same 1,382-token passage repeatedly until the server closed each thinking phase. Together they consumed 27m43s. The worker generated 91,904 task tokens against 21,464 on low. Both ran at about 31.5 tokens per second. These are two individual attempts.
+
+[High versus low, with the time limits and recorded calls](../results/qwen4-t2-2026-12-29/high/)
+
 [Data dictionary and offline checks](../results/qwen4-t2-2026-12-29/) · [Hardware and training](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/qwen4-t2-2026-12-29)

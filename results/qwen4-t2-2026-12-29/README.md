@@ -11,6 +11,7 @@ The [identity file](identities.json) links the 900-update adapter to its [traini
 | [repetition](repetition/) | 6,180 aligned decisions, conditional scores for the first 248 positions of an exact copy, grouped controls and shorter free continuations | Forced-path agreement, sampler calculation, mixer ablation and control comparisons |
 | [action](action/) | One new low-effort ticket after 72 additional training updates | Prompt and case generator, worker totals, external grades, new tests on the starter and patched modules |
 | [retry](retry/) | Matched SQLite repeat after the 72 updates | Same starting request, source snapshots, quality checks, session and worker tokens, exact copies |
+| [high](high/) | Same revised adapter and SQLite ticket, high reasoning | Time to first edit, source snapshots through 45 minutes, quality at the end, exact copies, worker output and independent checks |
 
 The HTTP request sequence includes the title. Job token totals for SQLite and captions exclude it. A native segment can end when the server closes reasoning, before the HTTP request ends. Use `segments[].output` for worker totals, `completion` for reported API usage and `reasoning` for its reasoning subset. Interrupted responses can lack final usage. Read and decode durations in these records are in milliseconds. Control hashes establish equality of the logged values at their printed precision.
 
@@ -23,6 +24,7 @@ python3 -ISB scripts/verify_qwen4_t2.py
 python3 -ISB results/qwen4-t2-2026-12-29/repetition/verify.py
 python3 -ISB results/qwen4-t2-2026-12-29/action/verify.py
 python3 -ISB results/qwen4-t2-2026-12-29/retry/verify.py
+python3 -ISB results/qwen4-t2-2026-12-29/high/verify.py
 python3 -ISB scripts/count_tandems.py --self-test
 python3 -ISB scripts/qwen4_copy_figure.py | cmp - docs/qwen4-copies.svg
 ```
