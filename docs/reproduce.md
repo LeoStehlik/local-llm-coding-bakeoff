@@ -1,5 +1,19 @@
 # Reproducing the benchmark
 
+## Qwen4 Q8_0 and BF16 PLE · 29 December
+
+[Two-pass coding study](qwen4-two-pass.md) · [Records and units](../results/qwen4-t2-2026-12-29/)
+
+These commands verify the published counters, conditional sampling calculations and chart with Python 3.11 or later. They do not execute model output. The original OpenCode sessions and experimental weights remain private.
+
+```bash
+sha256sum --strict --quiet -c SHA256SUMS
+python3 -ISB scripts/verify_qwen4_t2.py
+python3 -ISB results/qwen4-t2-2026-12-29/repetition/verify.py
+python3 -ISB scripts/count_tandems.py --self-test
+python3 -ISB scripts/qwen4_copy_figure.py | cmp - docs/qwen4-copies.svg
+```
+
 ## Glimmer 2026.12.2
 
 [Four coding tasks with the same loop adapter](glimmer-2026122.md) · [Data dictionary](../results/glimmer-2026.12.2/README.md)

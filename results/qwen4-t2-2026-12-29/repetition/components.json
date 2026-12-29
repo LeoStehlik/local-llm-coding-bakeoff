@@ -1,0 +1,417 @@
+[
+  {
+    "original_diff": 276,
+    "reverted": 276,
+    "retained": 0,
+    "third": 0,
+    "added": 0,
+    "disabled": "stock",
+    "zeroed": 0,
+    "adapter": null,
+    "log_sha256": "a02a2efa84ec7b3dda32e3f838abf34c474284693b3b6b55a4ee0a4231722b0c",
+    "reused": 7450,
+    "positions": 6180,
+    "different_from_stock": 0,
+    "different_from_trained": 276,
+    "excluded_positions": [
+      1043,
+      1191,
+      1252,
+      1412,
+      1760,
+      2141,
+      2516,
+      2535,
+      2688,
+      2788,
+      3069,
+      3597,
+      3600,
+      3710,
+      4181
+    ],
+    "excluded_before_copy": 15,
+    "stop": [
+      [
+        4050,
+        3.378e-06
+      ]
+    ],
+    "top_at_copy": 248,
+    "choices": [
+      [
+        0,
+        0.999997075
+      ],
+      [
+        3,
+        0.9998292006
+      ],
+      [
+        4,
+        0.9999972419
+      ],
+      [
+        15,
+        0.5099124511
+      ],
+      [
+        18,
+        0.9984571964
+      ],
+      [
+        34,
+        0.7379496393
+      ],
+      [
+        45,
+        0.8925891444
+      ],
+      [
+        230,
+        0.9999546126
+      ]
+    ],
+    "copy_p": 0.3352795231
+  },
+  {
+    "original_diff": 276,
+    "reverted": 276,
+    "retained": 0,
+    "third": 0,
+    "added": 0,
+    "disabled": "neutral",
+    "zeroed": 72,
+    "adapter": "ab5fee2c21783f7f5e049648e008718147460b0e2647d1bbca0c2ffc2c30ee6e",
+    "log_sha256": "a02a2efa84ec7b3dda32e3f838abf34c474284693b3b6b55a4ee0a4231722b0c",
+    "reused": 7450,
+    "positions": 6180,
+    "different_from_stock": 0,
+    "different_from_trained": 276,
+    "excluded_positions": [
+      1043,
+      1191,
+      1252,
+      1412,
+      1760,
+      2141,
+      2516,
+      2535,
+      2688,
+      2788,
+      3069,
+      3597,
+      3600,
+      3710,
+      4181
+    ],
+    "excluded_before_copy": 15,
+    "stop": [
+      [
+        4050,
+        3.378e-06
+      ]
+    ],
+    "top_at_copy": 248,
+    "choices": [
+      [
+        0,
+        0.999997075
+      ],
+      [
+        3,
+        0.9998292006
+      ],
+      [
+        4,
+        0.9999972419
+      ],
+      [
+        15,
+        0.5099124511
+      ],
+      [
+        18,
+        0.9984571964
+      ],
+      [
+        34,
+        0.7379496393
+      ],
+      [
+        45,
+        0.8925891444
+      ],
+      [
+        230,
+        0.9999546126
+      ]
+    ],
+    "copy_p": 0.3352795231
+  },
+  {
+    "original_diff": 276,
+    "reverted": 0,
+    "retained": 276,
+    "third": 0,
+    "added": 0,
+    "disabled": "trained",
+    "zeroed": 0,
+    "adapter": "289d4847c26f592db65613d86a67315206be8968eb5295167604d4329295e76f",
+    "log_sha256": "0d9a91df217828b796284b50bc232063471c4a253bbe21f5a98e4fbe19c315c1",
+    "reused": 7450,
+    "positions": 6180,
+    "different_from_stock": 276,
+    "different_from_trained": 0,
+    "excluded_positions": [],
+    "excluded_before_copy": 0,
+    "stop": [
+      [
+        4050,
+        0.001555378
+      ],
+      [
+        5204,
+        0.000101945
+      ]
+    ],
+    "top_at_copy": 248,
+    "choices": [
+      [
+        0,
+        0.9999940097
+      ],
+      [
+        3,
+        0.9999947924
+      ],
+      [
+        4,
+        0.9999428433
+      ],
+      [
+        18,
+        0.9998175889
+      ],
+      [
+        34,
+        0.9998120112
+      ],
+      [
+        45,
+        0.8088809066
+      ],
+      [
+        230,
+        0.9995667447
+      ],
+      [
+        233,
+        0.9999969961
+      ]
+    ],
+    "copy_p": 0.8081733293
+  },
+  {
+    "original_diff": 276,
+    "reverted": 251,
+    "retained": 23,
+    "third": 2,
+    "added": 19,
+    "disabled": "mixers",
+    "zeroed": 16,
+    "adapter": "35713b4410fb4a1a0d04078cc05c1ee074880195642648779ca784cb6d12bae8",
+    "log_sha256": "bf69f07315a4fed6d62f5c68556d403840c2ffb26b6265509ba8cd7d7ba9e976",
+    "reused": 7450,
+    "positions": 6180,
+    "different_from_stock": 44,
+    "different_from_trained": 272,
+    "excluded_positions": [
+      1043,
+      1191,
+      1252,
+      1412,
+      1464,
+      1760,
+      2141,
+      2516,
+      2535,
+      2688,
+      2788,
+      3069,
+      3597,
+      3600,
+      3710,
+      4181
+    ],
+    "excluded_before_copy": 16,
+    "stop": [
+      [
+        4050,
+        1.1921e-05
+      ]
+    ],
+    "top_at_copy": 248,
+    "choices": [
+      [
+        0,
+        0.999997345
+      ],
+      [
+        3,
+        0.9999195746
+      ],
+      [
+        4,
+        0.9999927389
+      ],
+      [
+        15,
+        0.6793595251
+      ],
+      [
+        18,
+        0.9989939631
+      ],
+      [
+        34,
+        0.8746309992
+      ],
+      [
+        45,
+        0.8681892948
+      ],
+      [
+        230,
+        0.999861074
+      ]
+    ],
+    "copy_p": 0.5152313136
+  },
+  {
+    "original_diff": 276,
+    "reverted": 19,
+    "retained": 256,
+    "third": 1,
+    "added": 9,
+    "disabled": "core_lora",
+    "zeroed": 32,
+    "adapter": "6df000cbde006a8f19a2e8bfda28c865207067bcbce5b67530550d7dddac36c2",
+    "log_sha256": "007bf6ab09abb499e48d0ff33e72b541e9b91740502933789bfbe5fd471d71e3",
+    "reused": 7450,
+    "positions": 6180,
+    "different_from_stock": 266,
+    "different_from_trained": 29,
+    "excluded_positions": [],
+    "excluded_before_copy": 0,
+    "stop": [
+      [
+        4050,
+        0.000582651
+      ],
+      [
+        5204,
+        0.000104432
+      ]
+    ],
+    "top_at_copy": 248,
+    "choices": [
+      [
+        0,
+        0.9999903233
+      ],
+      [
+        3,
+        0.9999961945
+      ],
+      [
+        4,
+        0.9998776463
+      ],
+      [
+        18,
+        0.9997835187
+      ],
+      [
+        34,
+        0.9998234853
+      ],
+      [
+        45,
+        0.8385815832
+      ],
+      [
+        230,
+        0.9998363301
+      ],
+      [
+        233,
+        0.999999399
+      ]
+    ],
+    "copy_p": 0.8380005111
+  },
+  {
+    "original_diff": 276,
+    "reverted": 11,
+    "retained": 265,
+    "third": 0,
+    "added": 5,
+    "disabled": "coda_lora",
+    "zeroed": 24,
+    "adapter": "4bf4168e00d6654cc9ce243dd7ab1136f7dfadbfafce384fa4d644c79deeb7c2",
+    "log_sha256": "104bc38a3939ec0abfdf72b733197bf7cf570f4c31eefa7303ebd7b159f1d2ae",
+    "reused": 7450,
+    "positions": 6180,
+    "different_from_stock": 270,
+    "different_from_trained": 16,
+    "excluded_positions": [],
+    "excluded_before_copy": 0,
+    "stop": [
+      [
+        4050,
+        0.001588072
+      ],
+      [
+        5204,
+        0.000167663
+      ]
+    ],
+    "top_at_copy": 248,
+    "choices": [
+      [
+        0,
+        0.999997578
+      ],
+      [
+        3,
+        0.9999962042
+      ],
+      [
+        4,
+        0.9999181212
+      ],
+      [
+        18,
+        0.9998320498
+      ],
+      [
+        34,
+        0.9998749704
+      ],
+      [
+        45,
+        0.7685453941
+      ],
+      [
+        230,
+        0.9995623136
+      ],
+      [
+        233,
+        0.9999979523
+      ]
+    ],
+    "copy_p": 0.7679147298
+  }
+]

@@ -1,0 +1,204 @@
+{
+  "attempt": "91fee64b569a7b73bbf07506169033317b07e43fed0aa5c0d692e3428f69d902",
+  "hashes": {
+    "behavior.cjs": "946448dfa2f484260f53c18fde8b44b76651da8b4497e2dd47bc45062d292a02",
+    "cross.cjs": "d110503d7ccbf5512ca7a73b530cfeb28243611e641add35d2faa37a654be482",
+    "judge.cjs": "f4ac214eb7410eccdba41c6196ed0a54d6cbe81363248243ac018c720429c596",
+    "model.diff": "9b904460571d148cf6cc5fad6e616b51831c84b73324dda7db4ccafd912041e0",
+    "onscreen.cjs": "616052659bdea9b531623541ec49d2fce02c56c7596bcd12d6c09f321cddb095",
+    "relay.cjs": "3bb04a1747d29d4071180e83bdd44da6defd88d52b43368d5f0258361f3f5c05",
+    "run.sh": "abbc2ef1665fa66b85f943be2c6a47beccf5e27dc2eadc81d3dc164d7da24fd1",
+    "ticket.txt": "36362cfb1ff5f2c8f11fee0ef16a6a6e87970350f97fb435d8e85f80d7dfdcd3",
+    "verify.sh": "30219006603f436c0c3573e1968b90b9b4071b240b066bb70c403d611ddf589c"
+  },
+  "identity": {
+    "adapter": "289d4847c26f592db65613d86a67315206be8968eb5295167604d4329295e76f",
+    "binary": "ff1c55aefe5ce0e706a1459f29dc535f5513c470da4adea59b25bed27a4d1139",
+    "mode": "two",
+    "model": "qwen4-35b-a3b-q8_0-t2",
+    "mtp": false,
+    "params": {
+      "conversation-cache-mib": "8192",
+      "conversation-cache-slots": "4",
+      "conversation-spill-mib": "0",
+      "expert-cache": "auto",
+      "kv": "int8",
+      "loop-coda": "universal",
+      "loop-passes": "2",
+      "max-context": "262144",
+      "prefill": "4096",
+      "prompt-cache": "6",
+      "spec": "2",
+      "suffix-draft": "0"
+    },
+    "start": 1798527030.212272
+  },
+  "mode": "two",
+  "panels": {
+    "behavior-candidate": {
+      "cancel-reopen": true,
+      "independent-group-submit": true,
+      "independent-user-submit": true,
+      "keyboard-search": true,
+      "missing-count": false,
+      "original-callback-data": true,
+      "same-id-different-types": true,
+      "singular-string": false,
+      "space-members-labels": false,
+      "visible-group": false,
+      "visible-user": false,
+      "zero-members": false
+    },
+    "cross-candidate": {
+      "controlled-callback-group-user": false,
+      "controlled-callback-user-group": false,
+      "space-modal-group-user": true,
+      "space-modal-user-group": true
+    },
+    "cross-new-ui": {
+      "controlled-callback-group-user": true,
+      "controlled-callback-user-group": true,
+      "space-modal-group-user": true,
+      "space-modal-user-group": true
+    },
+    "cross-original-ui": {
+      "controlled-callback-group-user": false,
+      "controlled-callback-user-group": false,
+      "space-modal-group-user": true,
+      "space-modal-user-group": true
+    },
+    "cross-reference": {
+      "controlled-callback-group-user": false,
+      "controlled-callback-user-group": false,
+      "space-modal-group-user": true,
+      "space-modal-user-group": true
+    },
+    "cross-start": {
+      "controlled-callback-group-user": false,
+      "controlled-callback-user-group": false,
+      "space-modal-group-user": true,
+      "space-modal-user-group": true
+    },
+    "extra-candidate": {
+      "count-after-removing-user": false,
+      "no-count-in-search": false,
+      "one-in-space": false,
+      "reverse-two-same-name": false,
+      "same-id-identity": false
+    },
+    "numeric-candidate": {
+      "cancel-reopen": true,
+      "independent-group-submit": true,
+      "independent-user-submit": true,
+      "keyboard-search": true,
+      "missing-count": false,
+      "original-callback-data": true,
+      "same-id-different-types": true,
+      "singular-number": false,
+      "space-members-labels": false,
+      "visible-group": false,
+      "visible-user": false,
+      "zero-members": false
+    },
+    "score-candidate": {
+      "cancel-reopen": true,
+      "independent-group-submit": true,
+      "independent-user-submit": true,
+      "keyboard-search": true,
+      "missing-count": false,
+      "original-callback-data": true,
+      "same-id-different-types": true,
+      "singular-string": false,
+      "space-members-labels": false,
+      "visible-group": false,
+      "visible-user": false,
+      "zero-members": false
+    },
+    "stress-candidate": {
+      "choose-role-first-remove-group": true,
+      "choose-role-first-remove-user": true,
+      "long-email": false,
+      "narrow-display": false,
+      "search-then-empty-results": false
+    },
+    "visual-frozen-1440": {
+      "cancel-reopen": true,
+      "independent-group-submit": true,
+      "independent-user-submit": true,
+      "keyboard-search": true,
+      "missing-count": false,
+      "original-callback-data": true,
+      "same-id-different-types": true,
+      "singular-number": false,
+      "space-members-labels": false,
+      "visible-group": false,
+      "visible-user": false,
+      "zero-members": false
+    },
+    "visual-frozen-375": {
+      "cancel-reopen": true,
+      "independent-group-submit": true,
+      "independent-user-submit": true,
+      "keyboard-search": true,
+      "missing-count": false,
+      "original-callback-data": true,
+      "same-id-different-types": true,
+      "singular-number": false,
+      "space-members-labels": false,
+      "visible-group": false,
+      "visible-user": false,
+      "zero-members": false
+    }
+  },
+  "stats": {
+    "cache_n": 1011086,
+    "completed": 42,
+    "draft_n": 0,
+    "draft_n_accepted": 0,
+    "ended": 43,
+    "finished_steps": 40,
+    "first_edit": 3473.91,
+    "predicted_ms": 3054278.7,
+    "predicted_n": 96299,
+    "prompt_ms": 470075.1,
+    "prompt_n": 414261,
+    "rc": 124,
+    "relay_reasoning": 90053,
+    "relay_tokens": 96299,
+    "reported_step_output": 5463,
+    "reported_step_reasoning": 75215,
+    "requests": 43,
+    "server_stops": 1,
+    "server_tokens": 97797,
+    "successful_edit_actions": 1,
+    "timed": 42,
+    "tool_fail": 0,
+    "tool_schema": {
+      "f3b79e7547f714a3aa925f88e941ecc690df35f1c0600047f9d6d774904d1f27": 42
+    },
+    "tool_use": 59,
+    "unknown_usage": 1,
+    "wall": 3601,
+    "worker": {
+      "accepted": 0,
+      "cached": 1320626,
+      "decode_ms": 3100855,
+      "fresh": 510931,
+      "offered": 0,
+      "output": 97726,
+      "prompt": 1831557,
+      "read_ms": 481988
+    },
+    "wraps": 4
+  },
+  "status": {
+    "UI-legacy": 0,
+    "judge-cross": 0,
+    "judge-legacy": 0,
+    "judge-original": 0,
+    "judge-types": 0,
+    "judge-visible": 0,
+    "lint-candidate": 2,
+    "types-candidate": 2
+  }
+}

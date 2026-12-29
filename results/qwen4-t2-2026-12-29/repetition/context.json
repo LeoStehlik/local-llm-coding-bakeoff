@@ -1,0 +1,66 @@
+{
+  "hashes": {
+    "4": "ba2217e248d1ee0d9334fc657e64aa45d48e52318b4f70cc583c3c1ea716babd",
+    "10": "461163da6a86c35b594260e73d5a0d870c5da2424448edcb7dec5c9f5b1529a7",
+    "11": "c86a65159c64ecb363bae4cb87b3004f8b0bee924caf6f0e2268f3b8166662c8",
+    "12": "24bd2b80e0bf32dabb688f631c543a128c50239bdd39bcfde50b367dd3dd267a",
+    "13": "96c5aab0a209815c40c745227b8efe3a78919475a4ee2f2a524597ab9ccb7ecb"
+  },
+  "first_prompt": 26844,
+  "first_total": 24576,
+  "later_prompt": 51879,
+  "later_total": 16948,
+  "retained": true,
+  "first": {
+    "at": 3758,
+    "matched": 18644,
+    "period": 2174
+  },
+  "later": {
+    "at": 1860,
+    "matched": 12913,
+    "period": 2175
+  },
+  "overlaps": [
+    {
+      "width": 32,
+      "total": 4004,
+      "original_prompt": 150,
+      "prior_reply": 2340,
+      "reply_only_vs_original": 2190,
+      "new_prompt": 2341
+    },
+    {
+      "width": 64,
+      "total": 3972,
+      "original_prompt": 86,
+      "prior_reply": 1609,
+      "reply_only_vs_original": 1523,
+      "new_prompt": 1609
+    },
+    {
+      "width": 128,
+      "total": 3908,
+      "original_prompt": 0,
+      "prior_reply": 594,
+      "reply_only_vs_original": 594,
+      "new_prompt": 594
+    },
+    {
+      "width": 256,
+      "total": 3780,
+      "original_prompt": 0,
+      "prior_reply": 114,
+      "reply_only_vs_original": 114,
+      "new_prompt": 114
+    },
+    {
+      "width": 512,
+      "total": 3524,
+      "original_prompt": 0,
+      "prior_reply": 0,
+      "reply_only_vs_original": 0,
+      "new_prompt": 0
+    }
+  ]
+}

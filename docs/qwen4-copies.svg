@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="492" viewBox="0 0 1000 492" role="img" aria-labelledby="title description">
+<title id="title">Qwen4 two-pass on one SQLite task, low reasoning</title>
+<desc id="description">After each original passage, the two runs of exact copies occupied 31557 positions. Horizontal distances share the same token scale. The last bar segment is a partial copy.</desc>
+<rect width="1000" height="492" fill="#f7fafc" rx="14"/>
+<text font-family="Liberation Sans, Arial, sans-serif" x="42" y="43" text-anchor="start" font-weight="700" font-size="16" fill="#445976">SKEPTIKAL STRATA    /    QWEN4 TWO-PASS    /    SQLITE    /    LOW</text>
+<text font-family="Liberation Sans, Arial, sans-serif" x="42" y="94" text-anchor="start" font-weight="700" font-size="36" fill="#122640">74.4% of worker output went into exact copies</text>
+<text font-family="Liberation Sans, Arial, sans-serif" x="42" y="130" text-anchor="start" font-weight="400" font-size="21" fill="#445976">31,557 repeated positions across 42,439 generated tokens. No source edit in 25 minutes.</text>
+<rect x="42.00" y="160" width="20.00" height="16" fill="#c5d3e2"/>
+<text font-family="Liberation Sans, Arial, sans-serif" x="72" y="175" text-anchor="start" font-weight="400" font-size="18" fill="#122640">Lead-in or tail</text>
+<rect x="274.00" y="160" width="20.00" height="16" fill="#125f9b"/>
+<text font-family="Liberation Sans, Arial, sans-serif" x="304" y="175" text-anchor="start" font-weight="400" font-size="18" fill="#122640">First occurrence</text>
+<rect x="532.00" y="160" width="20.00" height="16" fill="#bd422a"/>
+<text font-family="Liberation Sans, Arial, sans-serif" x="562" y="175" text-anchor="start" font-weight="400" font-size="18" fill="#122640">Consecutive copies</text>
+<text font-family="Liberation Sans, Arial, sans-serif" x="42" y="226" text-anchor="start" font-weight="700" font-size="20" fill="#122640">Request 11    /    2,174 tokens × 9 full occurrences</text>
+<text font-family="Liberation Sans, Arial, sans-serif" x="958" y="226" text-anchor="end" font-weight="700" font-size="19" fill="#bd422a">18,644 repeated positions</text>
+<rect x="42.00" y="239" width="916.00" height="45" fill="#c5d3e2"/>
+<rect x="181.98" y="239" width="78.98" height="45" fill="#125f9b"/>
+<rect x="262.95" y="239" width="78.98" height="45" fill="#bd422a"/>
+<rect x="343.93" y="239" width="78.98" height="45" fill="#bd422a"/>
+<rect x="424.91" y="239" width="78.98" height="45" fill="#bd422a"/>
+<rect x="505.89" y="239" width="78.98" height="45" fill="#bd422a"/>
+<rect x="586.86" y="239" width="78.98" height="45" fill="#bd422a"/>
+<rect x="667.84" y="239" width="78.98" height="45" fill="#bd422a"/>
+<rect x="748.82" y="239" width="78.98" height="45" fill="#bd422a"/>
+<rect x="829.79" y="239" width="78.98" height="45" fill="#bd422a"/>
+<rect x="910.77" y="239" width="44.63" height="45" fill="#bd422a"/>
+<text font-family="Liberation Sans, Arial, sans-serif" x="42" y="330" text-anchor="start" font-weight="700" font-size="20" fill="#122640">Request 13    /    2,175 tokens × 6 full occurrences</text>
+<text font-family="Liberation Sans, Arial, sans-serif" x="958" y="330" text-anchor="end" font-weight="700" font-size="19" fill="#bd422a">12,913 repeated positions</text>
+<rect x="42.00" y="343" width="631.28" height="45" fill="#c5d3e2"/>
+<rect x="111.28" y="343" width="79.01" height="45" fill="#125f9b"/>
+<rect x="192.30" y="343" width="79.01" height="45" fill="#bd422a"/>
+<rect x="273.31" y="343" width="79.01" height="45" fill="#bd422a"/>
+<rect x="354.32" y="343" width="79.01" height="45" fill="#bd422a"/>
+<rect x="435.34" y="343" width="79.01" height="45" fill="#bd422a"/>
+<rect x="516.35" y="343" width="79.01" height="45" fill="#bd422a"/>
+<rect x="597.37" y="343" width="73.91" height="45" fill="#bd422a"/>
+<text font-family="Liberation Sans, Arial, sans-serif" x="42" y="435" text-anchor="start" font-weight="400" font-size="18" fill="#445976">Each bar shows one saved reasoning segment on the same token scale. Final partial copies count.</text>
+<text font-family="Liberation Sans, Arial, sans-serif" x="42" y="464" text-anchor="start" font-weight="400" font-size="18" fill="#445976">The percentage uses all worker output for the task, excluding the automatic title.</text>
+</svg>

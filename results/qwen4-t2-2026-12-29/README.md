@@ -1,0 +1,26 @@
+# Qwen4 two-pass coding evidence
+
+[Read the full report](../../docs/qwen4-two-pass.md) · 29 December 2026
+
+The [identity file](identities.json) links the 900-update adapter to its [training records](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/qwen4-t2-2026-12-29). All coding sessions here used OpenCode 2.6.7 and the same Q8_0 and BF16 PLE base. Original inputs, generated reasoning, code, browser contents and credentials are excluded.
+
+| Directory | Units | What can be checked |
+| --- | --- | --- |
+| [ticket](ticket/) | One record per HTTP request and a list of native segments within it | WrenLore member picker, shared fixture, one hour at xhigh per arm, snapshots, native timing, patch grades and final API usage |
+| [low](low/) | One SQLite job, request counters, one entry per saved reasoning part in the repeat scan | Shortest practical follow-up at low effort, 25-minute cutoff, historical comparisons, repeated positions and overlap |
+| [repetition](repetition/) | 6,180 aligned decisions, conditional scores for the first 248 positions of an exact copy, grouped controls and shorter free continuations | Forced-path agreement, sampler calculation, mixer ablation and control comparisons |
+
+The HTTP request sequence includes the title. Job totals for SQLite exclude it. A native segment can end when the server closes reasoning, before the HTTP request ends. Use `segments[].output` for worker totals, `completion` for reported API usage and `reasoning` for its reasoning subset. Interrupted responses can lack final usage. Read and decode durations in these records are in milliseconds. Control hashes establish equality of the logged values at their printed precision.
+
+## Offline checks
+
+From the repository root with Python 3.11 or later run
+
+```sh
+python3 -ISB scripts/verify_qwen4_t2.py
+python3 -ISB results/qwen4-t2-2026-12-29/repetition/verify.py
+python3 -ISB scripts/count_tandems.py --self-test
+python3 -ISB scripts/qwen4_copy_figure.py | cmp - docs/qwen4-copies.svg
+```
+
+The [repeat counter](../../scripts/count_tandems.py) also accepts a JSON array of integer token IDs on standard input. Run it separately on each segment to avoid inventing a cycle across unrelated replies. One complete period counts as the initial occurrence. The matched positions after it include any partial final copy. The published counts and chart can be checked without sharing the original text. Independent extraction of those counts from the original session would require the original IDs.
