@@ -4,12 +4,13 @@
 
 [Two-pass coding study](qwen4-two-pass.md) · [Records and units](../results/qwen4-t2-2026-12-29/)
 
-These commands verify the published counters, conditional sampling calculations and chart with Python 3.11 or later. They do not execute model output. The original OpenCode sessions and experimental weights remain private.
+These commands verify the published counters, conditional sampling calculations and chart with Python 3.11 or later. They do not execute model output. The original OpenCode sessions and experimental weights remain private. The [fresh caption ticket](../results/qwen4-t2-2026-12-29/action/) includes its starter task, input generator and grader. Its verifier regenerates the visible fixture and checks recorded counts.
 
 ```bash
 sha256sum --strict --quiet -c SHA256SUMS
 python3 -ISB scripts/verify_qwen4_t2.py
 python3 -ISB results/qwen4-t2-2026-12-29/repetition/verify.py
+python3 -ISB results/qwen4-t2-2026-12-29/action/verify.py
 python3 -ISB scripts/count_tandems.py --self-test
 python3 -ISB scripts/qwen4_copy_figure.py | cmp - docs/qwen4-copies.svg
 ```

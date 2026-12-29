@@ -89,6 +89,16 @@ We also let each worker choose its own continuation for 384 tokens. With four se
 
 ## What we changed next
 
-We trained the first adapter on answers after an already closed reasoning span. Its longest training example was 4,344 tokens. Our next experiment teaches the model when to finish thinking and act, includes long contexts like the failed request and limits the influence of the mixers. Changing all three together tests a practical repair. It cannot tell us which change deserves credit.
+We trained the first adapter on answers after an already closed reasoning span. Its longest training example was 4,344 tokens. Our [72-update continuation](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/qwen4-t2-2026-12-29/continuation) teaches the model when to finish thinking and act, includes long contexts like the failed request and limits the influence of the mixers. Changing all three together tests a practical repair. It cannot tell us which change deserves credit.
+
+## What happened on the next ticket
+
+We gave the new adapter one fresh job at low effort. An SRT subtitle exporter rounded seconds incorrectly and reset hours at midnight. The first tool call returned 470 rows of export cases. That took the next prompt to 27,814 tokens, beyond the length of the SQLite request where we first saw the copying.
+
+The first source change appeared after **54 seconds**. Handover took **1m55s** and 1,575 generated task tokens, including 357 reasoning tokens reported by the API. All 470 export cases and all 298 independent checks passed. All three new regression tests failed on the starter code and passed on the patch.
+
+This shows the adapter can act on a long tool result. The longest saved reasoning segment contained only 102 tokens. Our detector needs at least 128 to flag a repeat. We have no evidence here about how the new adapter would handle another 25-minute SQLite session. We kept single pass in daily use.
+
+[Caption task, grader, counters and offline check](../results/qwen4-t2-2026-12-29/action/)
 
 [Data dictionary and offline checks](../results/qwen4-t2-2026-12-29/) · [Hardware and training](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/qwen4-t2-2026-12-29)

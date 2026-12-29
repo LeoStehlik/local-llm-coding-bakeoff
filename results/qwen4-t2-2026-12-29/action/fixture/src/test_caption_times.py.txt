@@ -1,0 +1,14 @@
+import unittest
+from caption_times import render_srt, render_vtt
+
+
+class Captions(unittest.TestCase):
+    def test_exact(self):
+        self.assertEqual(render_srt(62500), '00:01:02,500')
+        self.assertEqual(render_vtt(63750), '00:01:03.750')
+
+    def test_before_minute(self):
+        self.assertEqual(render_srt(59999), '00:00:59,999')
+
+    def test_long(self):
+        self.assertEqual(render_srt(86400001), '24:00:00,001')

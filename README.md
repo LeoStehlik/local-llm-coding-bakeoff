@@ -6,6 +6,8 @@ On [two SQLite tickets](docs/time-to-handoff.md), three builds scored **27/29** 
 
 **29 December · [Qwen4 spent 31,557 tokens copying itself](docs/qwen4-two-pass.md).** Our two-pass adapter got 12/14 on short programming tasks. It took 57m54s to make one edit in WrenLore. Even on low, it wrote the same passage nine times in a row on SQLite. We replayed the saved decisions to find out which learned weights made the biggest difference.
 
+**Follow-up · [When should a coding agent stop thinking and edit?](results/qwen4-t2-2026-12-29/action/)** After 72 more updates, Qwen4 read 470 export cases, fixed the timestamp formatter and wrote three tests that caught the original bugs. That took 1m55s on one new ticket. We did not repeat the SQLite job.
+
 | What do you want to check? | Where to start |
 | --- | --- |
 | Can two passes help on short tasks and still fail in OpenCode? | [Picker, SQLite and exact copying](docs/qwen4-two-pass.md) · [Offline checks](results/qwen4-t2-2026-12-29/) |
