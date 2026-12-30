@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1212" height="732" viewBox="0 0 1212 732" role="img" aria-labelledby="title description">
+<title id="title">When did Qwen4 change the code?</title>
+<desc id="description">Stock first changed the code at 16 minutes and 5 seconds and reached 19 of 20 checks. Three original two-pass checkpoints left the checkout unchanged. The last 35 tool calls at update 900 alternated between two reads.</desc>
+<rect x="0.00" y="0.00" width="1212.00" height="732.00" fill="#f8fafc"/>
+<rect x="0.00" y="0.00" width="1212.00" height="7.00" fill="#384eab"/>
+<text x="35.00" y="47.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#384eab" font-weight="700" text-anchor="start">SKEPTIKAL TECHIE    /    LOCAL LLM CODING BAKE-OFF</text>
+<text x="1177.00" y="47.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#415c72" font-weight="700" text-anchor="end">30 DEC 2026</text>
+<text x="33.00" y="95.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" fill="#122940" font-weight="700" text-anchor="start">When did Qwen4 change the code?</text>
+<text x="35.00" y="130.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#415c72" font-weight="400" text-anchor="start">One SQLite ticket. Four fresh checkouts. Same 25 minutes, same low reasoning setting.</text>
+<rect x="37.00" y="156.00" width="3.00" height="21.00" fill="#384eab"/>
+<text x="52.00" y="173.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#122940" font-weight="400" text-anchor="start">New tool input</text>
+<rect x="225.00" y="152.00" width="3.00" height="29.00" fill="#b44217"/>
+<text x="240.00" y="173.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#122940" font-weight="400" text-anchor="start">Repeated tool input</text>
+<path d="M 465.00 155 l 11 11 -11 11 -11 -11 Z" fill="#00755a" stroke="white" stroke-width="2"/>
+<text x="483.00" y="173.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#122940" font-weight="400" text-anchor="start">First source change seen on disk</text>
+<text x="1177.00" y="173.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#415c72" font-weight="400" text-anchor="end">OpenCode 2.6.7  /  Strix Halo</text>
+<text x="35.00" y="221.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#415c72" font-weight="700" text-anchor="start">PROFILE</text>
+<text x="1177.00" y="221.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#415c72" font-weight="700" text-anchor="end">TESTS</text>
+<rect x="235.30" y="232.00" width="1.40" height="383.00" fill="#d4dfe8"/>
+<text x="236.00" y="221.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#415c72" font-weight="700" text-anchor="middle">0 min</text>
+<rect x="397.30" y="232.00" width="1.40" height="383.00" fill="#d4dfe8"/>
+<text x="398.00" y="221.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#415c72" font-weight="700" text-anchor="middle">5 min</text>
+<rect x="559.30" y="232.00" width="1.40" height="383.00" fill="#d4dfe8"/>
+<text x="560.00" y="221.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#415c72" font-weight="700" text-anchor="middle">10 min</text>
+<rect x="721.30" y="232.00" width="1.40" height="383.00" fill="#d4dfe8"/>
+<text x="722.00" y="221.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#415c72" font-weight="700" text-anchor="middle">15 min</text>
+<rect x="883.30" y="232.00" width="1.40" height="383.00" fill="#d4dfe8"/>
+<text x="884.00" y="221.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#415c72" font-weight="700" text-anchor="middle">20 min</text>
+<rect x="1045.30" y="232.00" width="1.40" height="383.00" fill="#d4dfe8"/>
+<text x="1046.00" y="221.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#415c72" font-weight="700" text-anchor="middle">25 min</text>
+<text x="35.00" y="271.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#122940" font-weight="700" text-anchor="start">Stock + MTP</text>
+<text x="35.00" y="296.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#415c72" font-weight="400" text-anchor="start">Single pass</text>
+<text x="1177.00" y="273.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#00755a" font-weight="700" text-anchor="end">19/20</text>
+<rect x="236.00" y="266.00" width="810.00" height="2.00" fill="#a5b8c6"/>
+<rect x="239.24" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="239.29" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="241.41" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="243.75" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="247.06" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="247.06" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="250.65" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="250.65" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="254.94" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="254.94" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="308.14" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="308.14" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="315.14" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="315.14" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="317.22" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="317.22" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="322.96" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="322.97" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="400.57" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="400.57" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="400.59" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="415.50" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="420.85" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="449.10" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="547.55" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="558.49" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="637.86" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="739.14" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="754.49" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="762.62" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="770.49" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="783.54" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="802.22" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="816.19" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="835.41" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="842.23" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="934.60" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="945.65" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="951.35" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="958.83" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="988.88" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="995.81" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="1002.53" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="1009.10" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="1017.05" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="1029.95" y="256.00" width="3.20" height="22.00" fill="#384eab"/>
+<path d="M 757.06 256 l 11 11 -11 11 -11 -11 Z" fill="#00755a" stroke="white" stroke-width="2"/>
+<text x="757.06" y="246.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#00755a" font-weight="700" text-anchor="middle">16:05</text>
+<text x="236.00" y="309.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#122940" font-weight="400" text-anchor="start">46 calls, 46 distinct inputs    /    Test file added</text>
+<text x="35.00" y="369.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#122940" font-weight="700" text-anchor="start">Update 25</text>
+<text x="35.00" y="394.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#415c72" font-weight="400" text-anchor="start">Two passes</text>
+<text x="1177.00" y="371.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#122940" font-weight="700" text-anchor="end">0/20</text>
+<rect x="236.00" y="364.00" width="810.00" height="2.00" fill="#a5b8c6"/>
+<rect x="241.65" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="241.69" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="245.19" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="248.46" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="254.80" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="254.80" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="265.53" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="265.53" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="273.68" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="273.68" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="284.43" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="294.19" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="294.20" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="304.82" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="304.82" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="318.45" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="318.45" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="661.02" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="661.02" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="681.30" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="681.31" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="685.58" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="685.58" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="769.72" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="781.70" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="796.82" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="834.75" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="873.28" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="900.70" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="937.57" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="967.23" y="354.00" width="3.20" height="22.00" fill="#384eab"/>
+<text x="236.00" y="407.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#122940" font-weight="400" text-anchor="start">31 calls, 31 distinct inputs    /    No source change</text>
+<text x="35.00" y="467.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#122940" font-weight="700" text-anchor="start">Update 100</text>
+<text x="35.00" y="492.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#415c72" font-weight="400" text-anchor="start">Two passes</text>
+<text x="1177.00" y="469.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#122940" font-weight="700" text-anchor="end">0/20</text>
+<rect x="236.00" y="462.00" width="810.00" height="2.00" fill="#a5b8c6"/>
+<rect x="241.19" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="241.23" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="244.54" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="247.82" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="254.40" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="254.40" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="259.81" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="259.81" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="265.58" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="265.58" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="272.88" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="272.88" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="279.32" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="279.32" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="287.24" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="287.24" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="492.44" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="492.44" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="536.46" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="536.46" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="543.38" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="550.87" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="550.87" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="557.62" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="997.86" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="997.86" y="445.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="1017.87" y="452.00" width="3.20" height="22.00" fill="#384eab"/>
+<text x="236.00" y="505.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#122940" font-weight="400" text-anchor="start">27 calls, 26 distinct inputs    /    35 copies of a 669-token passage</text>
+<text x="35.00" y="565.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#122940" font-weight="700" text-anchor="start">Update 900</text>
+<text x="35.00" y="590.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#415c72" font-weight="400" text-anchor="start">Two passes</text>
+<text x="1177.00" y="567.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#122940" font-weight="700" text-anchor="end">0/20</text>
+<rect x="236.00" y="560.00" width="810.00" height="2.00" fill="#a5b8c6"/>
+<rect x="241.42" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="241.47" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="244.90" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="248.18" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="254.53" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="254.54" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="260.11" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="260.11" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="266.21" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="272.19" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="272.19" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="278.89" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="278.90" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="286.58" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="286.58" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="293.22" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="302.04" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="302.04" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="738.60" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="738.60" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="758.61" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="764.33" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="771.07" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="778.37" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="786.07" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="794.03" y="550.00" width="3.20" height="22.00" fill="#384eab"/>
+<rect x="802.19" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="810.63" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="819.34" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="828.34" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="837.55" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="847.10" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="856.84" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="866.91" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="877.28" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="887.86" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="898.63" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="909.78" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="912.94" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="916.44" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="920.19" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="924.21" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="939.24" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="943.82" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="948.61" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="953.68" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="958.98" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="964.60" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="970.46" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="976.59" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="982.95" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="989.61" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="996.52" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="1003.72" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="1011.12" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="1018.82" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="1026.82" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="1035.07" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<rect x="1043.54" y="543.00" width="3.20" height="36.00" fill="#b44217"/>
+<text x="236.00" y="603.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#122940" font-weight="400" text-anchor="start">59 calls, 26 distinct inputs    /    18 copies of a 1,071-token passage</text>
+<rect x="35.00" y="633.00" width="1142.00" height="1.50" fill="#ccd9e3"/>
+<text x="35.00" y="666.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#122940" font-weight="700" text-anchor="start">Update 900 spent its last 35 calls alternating between two reads. The results never changed.</text>
+<text x="35.00" y="699.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#415c72" font-weight="400" text-anchor="start">Ticks show tool events. Calls close together can overlap. Tests grade the source left when time ran out.</text>
+</svg>

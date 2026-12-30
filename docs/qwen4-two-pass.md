@@ -8,6 +8,8 @@ We gave our Qwen4 two-pass adapter a SQLite ticket with reasoning set to low. It
 
 This was the adapter that had just scored **12/14** on [short Python and SQLite requests](https://github.com/LeoStehlik/qwen-strix-halo/tree/main/experiments/qwen4-t2-2026-12-29). We kept the normal single-pass profile available and investigated the failure before considering a release.
 
+**30 December follow-up.** We went back to the earliest checkpoints. Update 25 passed every short program. On [a fresh SQLite ticket](../results/qwen4-early-2026-12-30/) we gave it a clean checkout and 25 minutes to write one method.
+
 ## First we tried the WrenLore member picker
 
 Pick a person and a group with the same name. When the menu closes, the person should retain their email and the group its member count if available. A zero count is valid. The selection must survive a new search and still submit the correct IDs. The ticket also covers keyboard control, roles and narrow displays.

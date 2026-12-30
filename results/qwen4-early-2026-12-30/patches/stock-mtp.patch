@@ -1,0 +1,351 @@
+diff --git a/sqlite_utils/db.py b/sqlite_utils/db.py
+index 0a3d7c5..91574fc 100644
+--- a/sqlite_utils/db.py
++++ b/sqlite_utils/db.py
+@@ -2415,6 +2415,88 @@ class Table(Queryable):
+         except StopIteration:
+             raise NotFoundError
+ 
++    def get_many(
++        self, keys: Iterable[Any], *, batch_size: int = 100
++    ) -> Generator[dict[str, Any] | None, None, None]:
++        """
++        Return a lazy iterator of rows for each primary key in ``keys``.
++
++        Yields one row dictionary per key, or ``None`` if no row matches,
++        preserving the order of ``keys`` and any duplicates. Each key is
++        interpreted exactly as by :meth:`get` - a single value (or
++        one-element list/tuple) for single-column primary keys, or a
++        list/tuple of values in PRIMARY KEY declaration order for compound
++        primary keys. Keys are fetched in batches using at most one query
++        per batch, so this avoids running a query per key.
++
++        :param keys: Iterable of primary keys - each a single value, or a
++          list/tuple of values for compound primary keys
++        :param batch_size: Maximum number of keys to fetch per query
++        """
++        if batch_size <= 0:
++            raise ValueError("batch_size must be a positive integer")
++        return self._get_many(keys, batch_size)
++
++    def _get_many(self, keys: Iterable[Any], batch_size: int):
++        pks = self.pks
++        num_pks = len(pks)
++        # Split batches so no single query exceeds SQLite's parameter limit
++        keys_per_query = max(1, SQLITE_MAX_VARS // num_pks)
++        plural = "" if num_pks == 1 else "s"
++        key_iter = iter(keys)
++        while True:
++            batch: list[list[Any]] = []
++            for key in key_iter:
++                if not isinstance(key, (list, tuple)):
++                    key = [key]
++                else:
++                    key = list(key)
++                if len(key) != num_pks:
++                    raise ValueError(
++                        "Primary key for {} requires {} value{} but key has {}".format(
++                            self.name, num_pks, plural, len(key)
++                        )
++                    )
++                batch.append(key)
++                if len(batch) >= batch_size:
++                    break
++            if not batch:
++                return
++            for start in range(0, len(batch), keys_per_query):
++                yield from self._get_many_batch(
++                    pks, batch[start : start + keys_per_query]
++                )
++
++    def _get_many_batch(self, pks: list[str], batch: list[list[Any]]):
++        num_pks = len(pks)
++        quoted_table = quote_identifier(self.name)
++        # Join a VALUES list of keys back to the table. Each key gets a group
++        # index (_g) so rows can be matched back to keys - and duplicates
++        # preserved - using SQLite's own equality semantics (type affinity and
++        # collations), rather than Python equality. The CTE name is prefixed to
++        # avoid colliding with a table of the same name.
++        cte_name = "_sqlite_utils_get_many_keys"
++        cte_columns = ", ".join(["_g"] + [f"_k{i}" for i in range(num_pks)])
++        placeholders = ", ".join(["?"] * num_pks)
++        values = ", ".join(f"({i}, {placeholders})" for i in range(len(batch)))
++        on_clause = " AND ".join(
++            f"{quoted_table}.{quote_identifier(pk)} = {cte_name}._k{i}"
++            for i, pk in enumerate(pks)
++        )
++        sql = (
++            f"WITH {cte_name}({cte_columns}) AS (VALUES {values}) "
++            f"SELECT {cte_name}._g, {quoted_table}.* "
++            f"FROM {cte_name} JOIN {quoted_table} ON {on_clause}"
++        )
++        params = [value for key in batch for value in key]
++        cursor = self.db.execute(sql, params)
++        column_names = [column[0] for column in cursor.description][1:]
++        rows_by_group: dict[int, dict[str, Any]] = {}
++        for row in cursor:
++            rows_by_group.setdefault(row[0], dict(zip(column_names, row[1:])))
++        for group in range(len(batch)):
++            yield rows_by_group.get(group)
++
+     @property
+     def foreign_keys(self) -> list["ForeignKey"]:
+         """
+diff --git a/tests/test_get_many.py b/tests/test_get_many.py
+new file mode 100644
+index 0000000..299be18
+--- /dev/null
++++ b/tests/test_get_many.py
+@@ -0,0 +1,251 @@
++import pytest
++
++from sqlite_utils import Database
++from sqlite_utils.db import NotFoundError
++
++
++def test_get_many_rowid(fresh_db):
++    dogs = fresh_db.table("dogs")
++    dogs.insert_all([{"name": "Cleo", "age": 4}, {"name": "Pancakes", "age": 3}])
++    assert list(dogs.get_many([1, 2])) == [
++        {"name": "Cleo", "age": 4},
++        {"name": "Pancakes", "age": 3},
++    ]
++
++
++def test_get_many_rowid_miss_returns_none(fresh_db):
++    dogs = fresh_db.table("dogs")
++    dogs.insert({"name": "Cleo"})
++    assert list(dogs.get_many([1, 999])) == [{"name": "Cleo"}, None]
++
++
++def test_get_many_single_pk_scalar_and_one_element_keys(fresh_db):
++    t = fresh_db.table("t")
++    t.insert_all([{"id": 1, "v": "a"}, {"id": 2, "v": "b"}], pk="id")
++    # Scalar keys
++    assert list(t.get_many([1, 2])) == [{"id": 1, "v": "a"}, {"id": 2, "v": "b"}]
++    # One-element list and tuple keys behave the same as scalars
++    assert list(t.get_many([[1], (2,)])) == [{"id": 1, "v": "a"}, {"id": 2, "v": "b"}]
++
++
++def test_get_many_compound_pk_uses_declaration_order(fresh_db):
++    # Column order is (b, a) but the PRIMARY KEY is declared (a, b)
++    fresh_db.execute("create table t (b text, a text, v text, primary key (a, b))")
++    fresh_db.table("t").insert({"a": "A", "b": "B", "v": "row"})
++    t = fresh_db.table("t")
++    # Key values follow PRIMARY KEY declaration order (a, b), not column order
++    assert list(t.get_many([("A", "B")])) == [{"b": "B", "a": "A", "v": "row"}]
++    # Reversed values do not match
++    assert list(t.get_many([("B", "A")])) == [None]
++
++
++def test_get_many_preserves_order_and_duplicates(fresh_db):
++    t = fresh_db.table("t")
++    t.insert_all([{"id": 1}, {"id": 2}, {"id": 3}], pk="id")
++    assert list(t.get_many([3, 1, 3, 99, 1])) == [
++        {"id": 3},
++        {"id": 1},
++        {"id": 3},
++        None,
++        {"id": 1},
++    ]
++
++
++def test_get_many_returns_independent_row_dicts(fresh_db):
++    t = fresh_db.table("t")
++    t.insert({"id": 1, "v": "a"}, pk="id")
++    rows = list(t.get_many([1, 1]))
++    assert rows[0] == rows[1]
++    assert rows[0] is not rows[1]
++    rows[0]["v"] = "mutated"
++    assert rows[1]["v"] == "a"
++
++
++def test_get_many_supports_single_pass_iterable(fresh_db):
++    t = fresh_db.table("t")
++    t.insert_all([{"id": 1}, {"id": 2}], pk="id")
++    assert list(t.get_many(i for i in [2, 1])) == [{"id": 2}, {"id": 1}]
++
++
++def test_get_many_uses_sqlite_type_affinity(fresh_db):
++    fresh_db.execute("create table t (id integer primary key, v text)")
++    fresh_db.execute("insert into t values (5, 'five')")
++    t = fresh_db.table("t")
++    # String key '5' matches integer pk 5 via SQLite affinity, same as get()
++    assert list(t.get_many(["5"])) == [{"id": 5, "v": "five"}]
++    assert list(t.get_many(["5"])) == [t.get(5)]
++
++
++def test_get_many_uses_sqlite_collation(fresh_db):
++    fresh_db.execute("create table t (name text collate nocase primary key, v text)")
++    fresh_db.execute("insert into t values ('Hello', 'hi')")
++    t = fresh_db.table("t")
++    assert list(t.get_many(["HELLO"])) == [{"name": "Hello", "v": "hi"}]
++    assert list(t.get_many(["HELLO"])) == [t.get("HELLO")]
++
++
++def test_get_many_handles_quoted_identifiers(fresh_db):
++    fresh_db.execute('create table "we ird" ("col ""x""" text, id integer primary key)')
++    fresh_db.execute("insert into \"we ird\" values ('v', 5)")
++    t = fresh_db.table("we ird")
++    assert list(t.get_many([5])) == [{'col "x"': "v", "id": 5}]
++
++
++def test_get_many_column_names_colliding_with_internals(fresh_db):
++    fresh_db.execute("create table t (_g text, _k0 text, id integer primary key)")
++    fresh_db.execute("insert into t values ('g', 'k', 7)")
++    t = fresh_db.table("t")
++    assert list(t.get_many([7])) == [{"_g": "g", "_k0": "k", "id": 7}]
++
++
++def test_get_many_empty_keys_and_empty_table(fresh_db):
++    fresh_db.execute("create table t (id integer primary key)")
++    t = fresh_db.table("t")
++    assert list(t.get_many([])) == []
++    assert list(t.get_many([1, 2])) == [None, None]
++
++
++def test_get_many_batch_size_must_be_positive_before_consuming(fresh_db):
++    t = fresh_db.table("t")
++    t.insert({"id": 1}, pk="id")
++    consumed = []
++
++    def keys():
++        for k in (1, 2):
++            consumed.append(k)
++            yield k
++
++    for bad in (0, -1, -100):
++        with pytest.raises(ValueError):
++            t.get_many(keys(), batch_size=bad)
++    # The input was never consumed
++    assert consumed == []
++
++
++def test_get_many_wrong_arity_raises_value_error(fresh_db):
++    t = fresh_db.table("t")
++    t.insert({"id": 1}, pk="id")
++    # Single-column pk table given a two-element key
++    with pytest.raises(ValueError):
++        list(t.get_many([(1, 2)]))
++    # Compound pk table given a scalar key
++    fresh_db.execute("create table c (a text, b text, primary key (a, b))")
++    c = fresh_db.table("c")
++    with pytest.raises(ValueError):
++        list(c.get_many(["only-one"]))
++
++
++def test_get_many_does_not_touch_last_pk(fresh_db):
++    t = fresh_db.table("t")
++    t.insert({"id": 1}, pk="id")
++    t.last_pk = "sentinel"
++    list(t.get_many([1]))
++    assert t.last_pk == "sentinel"
++
++
++def test_get_many_matches_get(fresh_db):
++    t = fresh_db.table("t")
++    t.insert_all(
++        [{"id": 1, "v": "a"}, {"id": 2, "v": "b"}, {"id": 3, "v": "c"}], pk="id"
++    )
++    expected = []
++    for k in [1, 2, 3, 99]:
++        try:
++            expected.append(t.get(k))
++        except NotFoundError:
++            expected.append(None)
++    assert list(t.get_many([1, 2, 3, 99])) == expected
++
++
++def _data_queries(queries):
++    # Only the batched data SELECTs count - metadata queries do not
++    return [q for q in queries if q.split() and q.split()[0].upper() == "WITH"]
++
++
++def _populate(db, table_sql, insert_sql, n):
++    db.execute(table_sql)
++    db.execute(insert_sql.replace("__N__", str(n)))
++
++
++def test_get_many_uses_one_query_per_batch():
++    queries = []
++    db = Database(memory=True, tracer=lambda sql, params: queries.append(sql))
++    _populate(
++        db,
++        "create table t (a integer, b integer, v text, primary key (a, b))",
++        "insert into t select i, i, 'v' from ("
++        "with recursive r(i) as (select 1 union all select i+1 from r where i < __N__)"
++        " select i from r)",
++        250,
++    )
++    t = db.table("t")
++    result = list(t.get_many([(i, i) for i in range(1, 251)], batch_size=100))
++    assert len(result) == 250
++    # 250 keys in batches of 100 -> 3 data queries
++    assert len(_data_queries(queries)) == 3
++
++
++def test_get_many_does_not_fetch_next_batch_early():
++    queries = []
++    db = Database(memory=True, tracer=lambda sql, params: queries.append(sql))
++    _populate(
++        db,
++        "create table t (id integer primary key, v text)",
++        "insert into t select i, 'v' from ("
++        "with recursive r(i) as (select 1 union all select i+1 from r where i < __N__)"
++        " select i from r)",
++        250,
++    )
++    t = db.table("t")
++    it = t.get_many(range(1, 251), batch_size=100)
++    next(it)
++    assert len(_data_queries(queries)) == 1  # only the first batch was fetched
++    for _ in range(99):
++        next(it)  # consume the rest of batch 1
++    assert len(_data_queries(queries)) == 1  # batch 2 still not fetched
++    next(it)  # 101st item pulls batch 2
++    assert len(_data_queries(queries)) == 2
++
++
++def test_get_many_splits_to_respect_parameter_limit():
++    queries = []
++    db = Database(memory=True, tracer=lambda sql, params: queries.append(sql))
++    _populate(
++        db,
++        "create table t (a integer, b integer, v text, primary key (a, b))",
++        "insert into t select i, i, 'v' from ("
++        "with recursive r(i) as (select 1 union all select i+1 from r where i < __N__)"
++        " select i from r)",
++        600,
++    )
++    t = db.table("t")
++    # 600 keys * 2 pk columns = 1200 params > 999 limit, so the batch is split
++    result = list(t.get_many([(i, i) for i in range(1, 601)], batch_size=600))
++    assert len(result) == 600
++    data = _data_queries(queries)
++    assert len(data) == 2
++    # No single query exceeds the SQLite parameter limit
++    assert all(q.count("?") <= 999 for q in data)
++
++
++def test_get_many_does_not_write_to_database():
++    queries = []
++    db = Database(memory=True, tracer=lambda sql, params: queries.append(sql))
++    db.table("t").insert({"id": 1, "v": "a"}, pk="id")
++    queries.clear()
++    assert list(db.table("t").get_many([1, 999])) == [{"id": 1, "v": "a"}, None]
++    write_keywords = {
++        "INSERT",
++        "UPDATE",
++        "DELETE",
++        "CREATE",
++        "DROP",
++        "ALTER",
++        "REPLACE",
++        "VACUUM",
++    }
++    for q in queries:
++        words = q.split()
++        if not words:
++            continue
++        assert words[0].upper() not in write_keywords, q
+\ No newline at end of file

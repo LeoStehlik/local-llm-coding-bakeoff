@@ -1,0 +1,30 @@
+{
+  "33": {
+    "errors": [],
+    "failed": [
+      "test_limit_and_composite_split"
+    ],
+    "passed": 0,
+    "rc": 1,
+    "skipped": 0,
+    "total": 1
+  },
+  "34": {
+    "errors": [],
+    "failed": [],
+    "passed": 1,
+    "rc": 0,
+    "skipped": 0,
+    "total": 1
+  },
+  "9": {
+    "errors": [],
+    "failed": [
+      "test_limit_and_composite_split"
+    ],
+    "passed": 0,
+    "rc": 1,
+    "skipped": 0,
+    "total": 1
+  }
+}

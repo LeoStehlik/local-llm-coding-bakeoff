@@ -1,5 +1,17 @@
 # Reproducing the benchmark
 
+## Qwen4 and a new SQLite method · 30 December
+
+The [get_many trial](../results/qwen4-early-2026-12-30/) includes the exact prompt, 20 independent checks, every submitted patch and per-request timing. Run the offline verifier from the repository root with Python 3.11 or later.
+
+```bash
+sha256sum --strict --quiet -c SHA256SUMS
+python3 -ISB results/qwen4-early-2026-12-30/verify.py
+python3 -ISB results/qwen4-early-2026-12-30/timeline.py --check
+```
+
+To execute the submissions or check the grader against its three controls, follow [Replay a patch](../results/qwen4-early-2026-12-30/#replay-a-patch). You need Git, Docker and a local sqlite-utils checkout. You can grade the work on a CPU without the experimental model or adapter.
+
 ## Qwen4 Q8_0 and BF16 PLE · 29 December
 
 [Two-pass coding study](qwen4-two-pass.md) · [Records and units](../results/qwen4-t2-2026-12-29/)

@@ -1,0 +1,28 @@
+    def get_many(self, keys, *, batch_size=100):
+        """Reference implementation for the private grading control."""
+        from itertools import islice
+        import sqlite3
+        if batch_size <= 0:
+            raise ValueError
+        fields = self.pks
+        width = len(fields)
+        size = min(batch_size, self.db.conn.getlimit(sqlite3.SQLITE_LIMIT_VARIABLE_NUMBER)//width)
+        if not size:
+            raise ValueError
+        iterator = iter(keys)
+        query_names = ','.join('k%d'%i for i in range(width))
+        clauses = ' and '.join('d.'+quote_identifier(col)+'=n.k%d'%i for i,col in enumerate(fields))
+        while batch := list(islice(iterator,size)):
+            vals = []
+            for key in batch:
+                fields_in = key if isinstance(key, (list, tuple)) else [key]
+                if len(fields_in)!=width:
+                    raise ValueError
+                vals.extend(fields_in)
+            rows = ','.join('('+str(i)+', '+','.join('?'*width)+')' for i in range(len(batch)))
+            cur = self.db.execute('with __input(pos,'+query_names+') as (values '+rows+') select n.pos,d.* from __input n join '+quote_identifier(self.name)+' d on '+clauses,vals)
+            ret=[None]*len(batch)
+            cols=[v[0]for v in cur.description[1:]]
+            for i,*data in cur:
+                ret[i]=dict(zip(cols,data))
+            yield from ret
