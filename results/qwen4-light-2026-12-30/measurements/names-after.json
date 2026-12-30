@@ -1,0 +1,32 @@
+{
+  "continued": {
+    "errors": [],
+    "failed": [
+      "test_name_matches_query_alias[_k]"
+    ],
+    "passed": 2,
+    "rc": 1,
+    "skipped": 0,
+    "total": 3
+  },
+  "positive": {
+    "errors": [],
+    "failed": [
+      "test_name_matches_query_alias[__input]"
+    ],
+    "passed": 2,
+    "rc": 1,
+    "skipped": 0,
+    "total": 3
+  },
+  "two": {
+    "errors": [],
+    "failed": [
+      "test_name_matches_query_alias[_k]"
+    ],
+    "passed": 2,
+    "rc": 1,
+    "skipped": 0,
+    "total": 3
+  }
+}

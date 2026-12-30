@@ -1,0 +1,26 @@
+{
+  "hash": {
+    "frontend.py": "03bc3b6374ef51b92fb75ecd0daaa1da6aa41f56d43aa5403afae4ff49c57744",
+    "qwen4_dialect.py": "700a53a0d7f7a235bdf15145c1e6e68d997a5c95247c5e1c19525822723380e6",
+    "qwen4_kind.py": "1fc630280d49c1390421c6f261141d0a99619a06e440ff084a7d6d2100b15bcd",
+    "server.py": "6db1296f8ee9184d2cf9e6542af8265971f149bb3b10f7a183bd676675f5b459",
+    "skeptikal_q8.py": "f092063a46e7126dc50834300012b2e560e616b485127a3e47df798a44cd342f"
+  },
+  "profiles": {
+    "default": {
+      "effort": "high",
+      "prompt_sha256": "5baca9f9b0bae18c799c525a87176bd9ca78993e2b450dcaf9d4de8f9e6ab2dc"
+    },
+    "low": {
+      "effort": "low",
+      "prompt_sha256": "d3a4a26b9ac422f2a2771c6f7861547899d6315d0b65f77bc12d0b98eae49fac"
+    },
+    "xhigh": {
+      "effort": "xhigh",
+      "prompt_sha256": "ef947d2bc51ad43edd85adcf71b8613a12cc3e75cce7f0dedfc186d3b1c3ec15"
+    }
+  },
+  "skipped": 0,
+  "template": "50383841da44f207c2963a785171af043576cd160e905140878537cf72dd4e78",
+  "tests": 20
+}

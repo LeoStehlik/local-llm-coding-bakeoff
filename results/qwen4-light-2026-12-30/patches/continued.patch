@@ -1,0 +1,125 @@
+diff --git a/sqlite_utils/db.py b/sqlite_utils/db.py
+index 0a3d7c5..4c0ead1 100644
+--- a/sqlite_utils/db.py
++++ b/sqlite_utils/db.py
+@@ -13,7 +13,7 @@ import secrets
+ import textwrap
+ import uuid
+ from collections import namedtuple
+-from collections.abc import Callable, Generator, Iterable, Mapping, Sequence
++from collections.abc import Callable, Generator, Iterable, Iterator, Mapping, Sequence
+ from dataclasses import dataclass, field
+ from types import TracebackType
+ from typing import (
+@@ -2415,6 +2415,111 @@ class Table(Queryable):
+         except StopIteration:
+             raise NotFoundError
+ 
++    def get_many(
++        self, keys: Iterable[Any], *, batch_size: int = 100
++    ) -> Iterator[dict[str, Any] | None]:
++        """
++        Iterate over rows for the specified primary keys, yielding one row
++        dictionary per key - or ``None`` if no matching row exists.
++
++        Results are yielded in the order of ``keys``, and duplicate keys are
++        preserved. Each key is interpreted the same way :meth:`get` interprets
++        ``pk_values``: a single value or one-element list/tuple for tables with
++        a single-column primary key (or an implicit rowid), or a list/tuple of
++        values in primary key declaration order for compound primary keys.
++        Matching uses SQLite's own equality semantics, including column type
++        affinity and collation.
++
++        Keys are fetched in batches of at most ``batch_size``, using a single
++        query per batch wherever the connection's SQLite parameter limit
++        allows. The returned iterator is lazy: the next batch is not fetched
++        until the current one has been fully consumed.
++
++        :param keys: Iterable of primary key values - may be a single-pass
++          iterator such as a generator
++        :param batch_size: Maximum number of keys to fetch per batch
++        """
++        if batch_size <= 0:
++            raise ValueError("batch_size must be a positive integer")
++        return self._get_many(keys, batch_size)
++
++    def _get_many(
++        self, keys: Iterable[Any], batch_size: int
++    ) -> Generator[dict[str, Any] | None, None, None]:
++        pks = self.pks
++        arity = len(pks)
++        # Each key contributes one bound parameter per primary key column
++        max_keys_per_query = max(1, self._max_variables() // arity)
++
++        batch: list[list[Any]] = []
++        for key in keys:
++            if not isinstance(key, (list, tuple)):
++                normalized = [key]
++            else:
++                normalized = list(key)
++            if len(normalized) != arity:
++                raise ValueError(
++                    "Expected {} primary key value{}, got {}".format(
++                        arity, "" if arity == 1 else "s", len(normalized)
++                    )
++                )
++            batch.append(normalized)
++            if len(batch) == batch_size:
++                for start in range(0, len(batch), max_keys_per_query):
++                    yield from self._get_many_chunk(
++                        batch[start : start + max_keys_per_query], pks
++                    )
++                batch = []
++        if batch:
++            for start in range(0, len(batch), max_keys_per_query):
++                yield from self._get_many_chunk(
++                    batch[start : start + max_keys_per_query], pks
++                )
++
++    def _get_many_chunk(
++        self, chunk: list[list[Any]], pks: list[str]
++    ) -> Generator[dict[str, Any] | None, None, None]:
++        # Join against a VALUES list so SQLite itself applies column affinity
++        # and collation, and so each result can be mapped back to its key via
++        # the leading ordinal column. The ordinals are literals, not parameters.
++        arity = len(pks)
++        values_rows = []
++        params: list[Any] = []
++        for i, key in enumerate(chunk):
++            values_rows.append("({}, {})".format(i, ", ".join(["?"] * arity)))
++            params.extend(key)
++        sql = "with _k({}) as (values {}) select _k._ord, t.* from _k join {} as t on {}".format(
++            ", ".join(["_ord"] + ["_k{}".format(i) for i in range(arity)]),
++            ", ".join(values_rows),
++            quote_identifier(self.name),
++            " and ".join(
++                "t.{} = _k._k{}".format(quote_identifier(pk), i)
++                for i, pk in enumerate(pks)
++            ),
++        )
++        cursor = self.db.execute(sql, params)
++        # First column is the ordinal; the rest are exactly the table's columns
++        columns = [d[0] for d in cursor.description][1:]
++        results: dict[int, dict[str, Any]] = {}
++        for row in cursor:
++            if row[0] not in results:
++                results[row[0]] = dict(zip(columns, row[1:]))
++        for i in range(len(chunk)):
++            yield results.get(i)
++
++    def _max_variables(self) -> int:
++        "Maximum number of bound parameters the connection allows per statement."
++        getlimit = getattr(self.db.conn, "getlimit", None)
++        if getlimit is not None:
++            try:
++                limit = getlimit(getattr(sqlite3, "SQLITE_LIMIT_VARIABLE_NUMBER", 9))
++                if isinstance(limit, int) and limit > 0:
++                    return limit
++            except Exception:
++                pass
++        # Conservative fallback: the default for SQLite < 3.32
++        return 999
++
+     @property
+     def foreign_keys(self) -> list["ForeignKey"]:
+         """

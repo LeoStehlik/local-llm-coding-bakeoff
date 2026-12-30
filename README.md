@@ -4,6 +4,8 @@
 
 On [two SQLite tickets](docs/time-to-handoff.md), three builds scored **27/29** on the same AMD Strix Halo box. Muse Glimmer R5 finished in **38m52s**, Qwen3.8 Flash-Next R2 in **50m10s** and Qwen4 R2 in **1h50m36s**. Qwen4 decoded fastest and generated **426,482 tokens**. Glimmer generated **73,288**.
 
+**30 December · [A working SQLite patch almost nine minutes after the old cutoff](results/qwen4-light-2026-12-30/)** One pass through Qwen4 used all 65,536 tokens without changing a file. Two passes got all 20 checks right at 33m50s. At 45 minutes it still owed us tests and a handoff. A table named `_k` caught a bug the original checks missed.
+
 **30 December · [Qwen4 got 14 short programs right. Could it write one SQLite method?](results/qwen4-early-2026-12-30/)** We gave the early checkpoint 25 minutes. It made 31 distinct tool calls and left an empty patch. We tried two later checkpoints and one focused retrain. All three left the same empty patch. Stock timed out too, but its code passed **19 of 20** independent checks.
 
 **29 December · [Qwen4 spent 31,557 tokens copying itself](docs/qwen4-two-pass.md).** Our two-pass adapter got 12/14 on short programming tasks. It took 57m54s to make one edit in WrenLore. Even on low, it wrote the same passage nine times in a row on SQLite. We replayed the saved decisions to find out which learned weights made the biggest difference.

@@ -1,0 +1,13 @@
+diff --git a/sqlite_utils/db.py b/sqlite_utils/db.py
+index 0a3d7c5..fb239a1 100644
+--- a/sqlite_utils/db.py
++++ b/sqlite_utils/db.py
+@@ -13,7 +13,7 @@ import secrets
+ import textwrap
+ import uuid
+ from collections import namedtuple
+-from collections.abc import Callable, Generator, Iterable, Mapping, Sequence
++from collections.abc import Callable, Generator, Iterable, Iterator, Mapping, Sequence
+ from dataclasses import dataclass, field
+ from types import TracebackType
+ from typing import (

@@ -1,0 +1,64 @@
+{
+  "base": {
+    "acceptance": {
+      "errors": [],
+      "failed": [
+        "test_signature_and_doc",
+        "test_order_misses_and_null_cells",
+        "test_singleton_containers",
+        "test_duplicate_isolation",
+        "test_no_key_rowid",
+        "test_declared_composite_order",
+        "test_affinity",
+        "test_collation",
+        "test_quoted_names",
+        "test_columns_never_renamed_or_leaked",
+        "test_bytes_keys",
+        "test_last_pk_and_unchanged_get",
+        "test_lazy_one_batch_at_a_time",
+        "test_empty",
+        "test_invalid_batch_without_consumption",
+        "test_wrong_arity",
+        "test_bulk_budget[samples-keys0]",
+        "test_bulk_budget[composite-keys1]",
+        "test_limit_and_composite_split",
+        "test_read_only"
+      ],
+      "passed": 0,
+      "rc": 1,
+      "skipped": 0,
+      "total": 20
+    },
+    "upstream": {
+      "errors": [],
+      "failed": [],
+      "passed": 1519,
+      "rc": 0,
+      "skipped": 16,
+      "total": 1535
+    }
+  },
+  "per-row": {
+    "acceptance": {
+      "errors": [],
+      "failed": [
+        "test_bulk_budget[samples-keys0]",
+        "test_bulk_budget[composite-keys1]"
+      ],
+      "passed": 18,
+      "rc": 1,
+      "skipped": 0,
+      "total": 20
+    }
+  },
+  "positive": {
+    "acceptance": {
+      "errors": [],
+      "failed": [],
+      "passed": 20,
+      "rc": 0,
+      "skipped": 0,
+      "total": 20
+    }
+  }
+}
